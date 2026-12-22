@@ -67,4 +67,4 @@ ecommerce-game-analytics/
 
 - `src/` 下四个模块是轻量、可直接运行的项目实现，适合 Excel 导出与教学演示。
 - `workflow/skills/` 是用户原有两个 skill 的完整副本，保留其原始规范、脚本、模板和测试。它们作为可复用的 AI 工作流方法层，不修改原始目录。
-- `workflow/run_workflow.py` 只调用已确认的两个 skill 正式计划，把报告和审计产物写入仓库内 `reports/`；它不生成旧版自定义报告或 BI 辅助文件。
+- `workflow/run_workflow.py` 只调用已确认的两个 skill 正式计划，把报告和审计产物写入仓库内 `reports/`；它不生成旧版自定义报告。Power BI 双页看板以可编辑 PBIP 项目保存在 `bi/`，连接本地 MySQL 的 `exercises` 数据库。

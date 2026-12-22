@@ -71,4 +71,4 @@
 - AB 正式报告：`reports/ab-experiment/ecommerce-game-20261221/report.html`。
 - 漏斗正式报告：`reports/funnel-analysis/ecommerce-game-20261221/report.html`。
 - 报告目录同时保留证据账本、校验结果、计划与运行清单，便于审计与复现。
-- 仓库不包含留存预测或 BI 辅助工作簿；Python/pandas 负责仿真和口径校验，正式统计由两个 skill 完成。
+- 仓库不包含预测型留存模型或静态 BI 辅助工作簿；Power BI 看板使用 `bi/` 下的 PBIP 项目直连本地 MySQL，Python/pandas 负责仿真和口径校验，正式统计由两个 skill 完成。

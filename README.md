@@ -1,6 +1,6 @@
 # 电商互动游戏转化分析与智能分析工作流
 
-可复现的仿真分析仓库：包含六臂广告 AB 实验与砸蛋活动严格顺序漏斗的 Excel 数据、Python 仿真/分析代码，以及由 `ab-experiment`、`funnel-analysis` 两个 skill 生成的正式离线 HTML 报告。
+可复现的仿真分析仓库：包含六臂广告 AB 实验与砸蛋活动严格顺序漏斗的 Excel 数据、Python 仿真/分析代码、MySQL 分析层、由 `ab-experiment`/`funnel-analysis` 两个 skill 生成的正式离线 HTML 报告，以及可直接在 Power BI Desktop 中打开编辑的 PBIP 看板项目。
 
 > **仿真声明**：所有用户、事件、转化和金额均由固定随机种子生成，仅用于验证统计与工作流方法，不代表真实业务效果。
 
@@ -10,6 +10,46 @@
 - 漏斗分析报告：[reports/funnel-analysis/ecommerce-game-20261221/report.html](reports/funnel-analysis/ecommerce-game-20261221/report.html)
 
 报告目录同时保留对应 skill 的 `plan.yaml`、`evidence.json`、`report.json`、`validation.json`、`run_manifest.json` 等审计产物。两个 `validation.json` 的 `ok` 均为 `true`。
+
+## Power BI 看板
+
+可编辑项目：[bi/电商互动游戏用户转化分析.pbip](bi/电商互动游戏用户转化分析.pbip)
+
+看板使用 Power BI Project（PBIP）格式，包含 TMDL 语义模型、页面 JSON 和 14 个 DAX 度量值。用 Power BI Desktop 打开 `.pbip` 后，从本地 MySQL `exercises` 数据库刷新即可。
+
+### 页面 1：活动大盘概览
+
+- 激励类型切片器与日期切片器，两页之间同步
+- 当日总 GMV、活动用户 D7 留存率卡片及其较前日变化
+- 按激励类型拆分的当日 GMV 饼图
+- GMV 与 D7 留存率双轴折线图：选择某一天时显示 2026-11-01 至所选日的走势；未选择时默认到最大日期 2026-11-21
+- `无激励` 仅作为模型内部技术成员保障关系完整性，已从业务切片器和饼图中过滤
+
+### 页面 2：转化漏斗分析
+
+- 激励类型与日期切片器
+- 六阶段 UV 漏斗：曝光、进入活动页、砸蛋、开奖、下单、支付；漏斗标签显示数值及相对上一步转化率
+- “激励类型 × 砸蛋次数分桶”矩阵：
+  - 横轴：`积分 / 满减券 / 无门槛券 / 实物`
+  - 纵轴：`1次 / 2次 / 3次以上`
+  - 值：全观察期最终支付人数 / 截至观察日累计组合人数
+- 原始事件表中非开奖行的空 `reward_type` 不再直连激励维度，避免出现 `(空白)` 成员
+
+### 数据源与刷新
+
+| MySQL 表 | 用途 |
+|---|---|
+| `dws_user_daily_funnel` | 自然日实时漏斗宽表：UV、GMV、奖励及行为标记 |
+| `ads_retention_7d` | 按首日入组日与奖励类型聚合的 D7 复访；最近 7 日 `day7_revisit_uv=0`，但 `base_activity_uv` 保留真实新增 |
+| `ads_egg_click_reward_conversion` | 活动第 1–21 天累计组合快照；只包含实际获得奖励且至少砸蛋一次的用户 |
+
+MySQL 连接配置在 TMDL 分区中指向 `localhost / exercises`，仓库不保存数据库密码。PBIP 下的 `.pbi/` 缓存、`localSettings.json` 以及二进制 `.pbix/.pbit` 已由 `.gitignore` 排除，不应提交。
+
+### 口径区别：漏斗报告 vs 实时 BI
+
+- `funnel-analysis` HTML 报告使用**成熟观察窗口**：只把 7 天观察窗已结束的实体纳入主分母，当前为 39,883 人，另有 20,117 人未成熟被排除。
+- MySQL/Power BI 实时漏斗宽表**不筛成熟度**：按自然日保留全部已观测用户，当前覆盖 60,000 人。
+- 两种口径回答的问题不同，相同筛选条件下的 UV 与转化率不能直接对等比较。
 
 ## 数据与核心结果
 
@@ -48,6 +88,13 @@ ecommerce-game-analytics/
 │  └─ funnel_events.csv              # MySQL LOAD DATA 导入副本
 ├─ sql/
 │  └─ funnel_analysis.sql            # MySQL 导入与三张分析表
+├─ bi/
+│  ├─ 电商互动游戏用户转化分析.pbip
+│  ├─ 电商互动游戏用户转化分析.Report/
+│  │  └─ definition/                 # 两页布局、视觉对象与筛选器
+│  └─ 电商互动游戏用户转化分析.SemanticModel/
+│     ├─ definition/tables/          # MySQL 表、维度表、DAX 度量值表
+│     └─ definition/relationships.tmdl
 ├─ src/
 │  ├─ ab_experiment_simulate.py
 │  ├─ ab_experiment.py
@@ -98,7 +145,7 @@ cd D:\Agent_Projects\ecommerce-game-analytics
 
 ## 当前范围
 
-- 包含：AB 仿真/期末分析、漏斗仿真/严格顺序分析、两份正式 skill HTML 报告、审计产物与测试。
-- 不包含：留存模型、CTR/ROI 等额外指标、旧版自定义 Markdown 报告以及 BI 辅助工作簿。
+- 包含：AB 仿真/期末分析、漏斗仿真/严格顺序分析、两份正式 skill HTML 报告、MySQL 三张分析表、PBIP Power BI 双页看板、审计产物与测试。
+- 不包含：预测型留存模型、CTR/ROI 等额外指标、旧版自定义 Markdown 报告。
 - 漏斗数据已额外导出 UTF-8 CSV，并配有 `sql/funnel_analysis.sql`：可导入 MySQL `exercises` 数据库并生成自然日实时用户宽表、活动第 1–21 天累计的“砸蛋次数分桶（1次/2次/3次以上）× 激励类型”组合转化快照和 7 日复访表；组合转化快照的分母为截至 `base_date` 的组合用户，分子为这些用户在完整观察期截止日前的最终支付，便于后续 Power BI 统一日期切片。
 - `ads_retention_7d` 的日期骨架从 2026-11-01 补齐到数据截止日 2026-11-21，每天保留五种 `reward_type`；每个用户只归属首次 `activity_enter` 当天，`base_activity_uv` 每天保留真实首日入组人数；仅最近 7 个自然日（2026-11-15 至 2026-11-21）尚未成熟的 `day7_revisit_uv` 填 0。
