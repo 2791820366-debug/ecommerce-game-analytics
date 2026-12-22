@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "rows": 275289,
+  "columns_count": 6,
+  "columns": [
+    {
+      "name": "user_id",
+      "dtype": "object",
+      "missing": 0,
+      "unique": 60000,
+      "samples": [
+        "F0032625",
+        "F0044763",
+        "F0004704",
+        "F0055137",
+        "F0036578"
+      ],
+      "top_values": [
+        {
+          "value": "F0022664",
+          "rows": 22
+        },
+        {
+          "value": "F0002055",
+          "rows": 22
+        },
+        {
+          "value": "F0024942",
+          "rows": 21
+        },
+        {
+          "value": "F0046762",
+          "rows": 21
+        },
+        {
+          "value": "F0026292",
+          "rows": 21
+        },
+        {
+          "value": "F0004222",
+          "rows": 20
+        },
+        {
+          "value": "F0003667",
+          "rows": 20
+        },
+        {
+          "value": "F0034285",
+          "rows": 20
+        },
+        {
+          "value": "F0051768",
+          "rows": 20
+        },
+        {
+          "value": "F0028758",
+          "rows": 20
+        },
+        {
+          "value": "F0032436",
+          "rows": 20
+        },
+        {
+          "value": "F0010159",
+          "rows": 19
+        }
+      ]
+    },
+    {
+      "name": "timestamp",
+      "dtype": "datetime64[ns]",
+      "missing": 0,
+      "unique": 255660,
+      "samples": [
+        "2026-11-01 00:00:05",
+        "2026-11-01 00:00:52",
+        "2026-11-01 00:01:15",
+        "2026-11-01 00:01:16",
+        "2026-11-01 00:02:21"
+      ]
+    },
+    {
+      "name": "behavior_type",
+      "dtype": "object",
+      "missing": 0,
+      "unique": 7,
+      "samples": [
+        "impression",
+        "activity_enter",
+        "egg_click",
+        "lottery_open",
+        "order_place"
+      ],
+      "top_values": [
+        {
+          "value": "impression",
+          "rows": 111695
+        },
+        {
+          "value": "activity_enter",
+          "rows": 75074
+        },
+        {
+          "value": "egg_click",
+          "rows": 40103
+        },
+        {
+          "value": "lottery_open",
+          "rows": 30210
+        },
+        {
+          "value": "order_place",
+          "rows": 6959
+        },
+        {
+          "value": "pay_success",
+          "rows": 5738
+        },
+        {
+          "value": "platform_revisit",
+          "rows": 5510
+        }
+      ]
+    },
+    {
+      "name": "channel",
+      "dtype": "object",
+      "missing": 0,
+      "unique": 5,
+      "samples": [
+        "搜索结果",
+        "好友分享",
+        "首页 Banner",
+        "积分商城",
+        "Push 通知"
+      ],
+      "top_values": [
+        {
+          "value": "搜索结果",
+          "rows": 62993
+        },
+        {
+          "value": "首页 Banner",
+          "rows": 57467
+        },
+        {
+          "value": "积分商城",
+          "rows": 57437
+        },
+        {
+          "value": "好友分享",
+          "rows": 50471
+        },
+        {
+          "value": "Push 通知",
+          "rows": 46921
+        }
+      ]
+    },
+    {
+      "name": "payment_amount",
+      "dtype": "float64",
+      "missing": 269551,
+      "unique": 4722,
+      "samples": [
+        "46.67",
+        "92.14",
+        "50.36",
+        "113.73",
+        "38.95"
+      ],
+      "min": 4.63,
+      "max": 332.27
+    },
+    {
+      "name": "reward_type",
+      "dtype": "object",
+      "missing": 245079,
+      "unique": 4,
+      "samples": [
+        "满减券",
+        "无门槛券",
+        "积分",
+        "实物"
+      ],
+      "top_values": [
+        {
+          "value": "积分",
+          "rows": 12138
+        },
+        {
+          "value": "满减券",
+          "rows": 8314
+        },
+        {
+          "value": "无门槛券",
+          "rows": 6125
+        },
+        {
+          "value": "实物",
+          "rows": 3633
+        }
+      ]
+    }
+  ],
+  "candidate_roles": {
+    "time_columns": [
+      {
+        "column": "timestamp",
+        "parse_rate": 1.0
+      }
+    ],
+    "entity_columns": [
+      "user_id"
+    ],
+    "event_columns": [
+      "behavior_type"
+    ]
+  },
+  "note": "候选角色只依据字段名、类型和可解析率，不代表业务语义；语义由 draft 提交用户确认。",
+  "input_sha256": "6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164",
+  "project_check": {
+    "name": "ecommerce-game-funnel",
+    "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\workflow\\skills\\funnel-analysis\\references\\projects\\ecommerce-game-funnel.yaml",
+    "sha256": "df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce",
+    "ready_for_plan": true,
+    "issues": []
+  }
+}

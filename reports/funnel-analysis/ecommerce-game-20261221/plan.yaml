@@ -1,0 +1,84 @@
+schema_version: '1.0'
+status: confirmed
+title: 电商互动游戏砸蛋活动漏斗分析
+question: 用户从活动曝光到支付成功在哪些阶段流失最多，最弱的相邻条件转化环节是什么，并且不同渠道的漏斗表现如何？
+entity: user
+steps:
+- id: impression
+  event: impression
+  label: 活动曝光
+- id: activity_enter
+  event: activity_enter
+  label: 进入活动页
+- id: egg_click
+  event: egg_click
+  label: 点击砸蛋
+- id: lottery_open
+  event: lottery_open
+  label: 开奖
+- id: order_place
+  event: order_place
+  label: 下单
+- id: pay_success
+  event: pay_success
+  label: 支付成功
+analysis_window:
+  start: '2026-11-01T00:00:00+08:00'
+  entry_end: '2026-11-22T00:00:00+08:00'
+  observation_end: '2026-11-22T00:00:00+08:00'
+conversion_window_days: 7.0
+breakdowns:
+- channel
+min_group_denominator: 30
+post_dropoff_path: false
+project:
+  name: ecommerce-game-funnel
+  sha256: df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce
+input:
+  sha256: 6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164
+understanding:
+  summary: 某电商互动游戏砸蛋活动截至 2026-11-21 的实时用户级事件明细仿真数据：用户在 11 月 1–21 日内可多次参与，每个轮次从曝光开始沿六阶段路径前进，开奖事件记录奖励类型，并包含平台第 7 日复访事件。
+  business_context: 定位用户从曝光到支付的流失环节，并按投放渠道描述漏斗差异，用于验证漏斗分析方法与工作流。
+  entity: user_id 代表参与本次活动的合成用户，是漏斗的唯一分析实体。
+  event_semantics:
+    impression: 用户在某个渠道看到砸蛋活动广告或活动入口的曝光事件。
+    activity_enter: 用户从曝光入口进入活动页的事件。
+    egg_click: 用户在活动页点击砸蛋按钮的事件。
+    lottery_open: 用户完成砸蛋后开奖结果展示的事件，该行同时记录本次获得的 reward_type。
+    order_place: 用户在开奖后提交订单的事件。
+    pay_success: 用户订单支付成功的事件，也是本漏斗的最终转化事件。
+  time_semantics: timestamp 为无时区的本地时间，按 Asia/Shanghai 解释；实时观察快照覆盖 2026-11-01 至 2026-11-21，分析观察截止为 2026-11-22 00:00:00（含端点）。每个用户以入组窗口内首次
+    impression 作为进入时间，从该时刻起有 7 天转化窗口；实时宽表包含所有已观测行为，skill 报告只保留观察窗已成熟的用户。
+  facts:
+  - 数据共有 275,289 行、6 列，user_id 去重后仍为 60,000 名用户；所有事件时间均早于 2026-11-22 00:00:00。
+  - user_id、timestamp、behavior_type、channel 均无缺失；timestamp 可解析率为 100%。
+  - behavior_type 有 7 个取值：impression 111,695 行、activity_enter 75,074 行、egg_click 40,103 行、lottery_open 30,210 行、order_place
+    6,959 行、pay_success 5,738 行、platform_revisit 5,510 行。
+  - channel 有 5 个取值：首页 Banner、Push 通知、搜索结果、好友分享、积分商城。
+  - payment_amount 有 269,551 个缺失、4,722 个非空唯一值，非空范围约为 4.63 至 332.27。
+  - reward_type 有 245,079 个缺失、4 个非空取值：积分 12,138 行、满减券 8,314 行、无门槛券 6,125 行、实物 3,633 行。
+  inferences:
+  - behavior_type 取值与预设的曝光、进入活动页、点击砸蛋、开奖、下单、支付六步路径一一对应。
+  - payment_amount 的非空数量与 pay_success 的行数一致，符合仅在支付成功事件记录金额的业务猜测。
+  - reward_type 的非空数量 30,210 与 lottery_open 行数一致，四个取值均属于预设奖励集合，符合仅在开奖事件记录奖励的业务设定。
+  - platform_revisit 是独立的平台复访事件，仅用于 7 日留存分析，不属于本次六阶段漏斗路径；该事件行没有支付金额和奖励类型。
+  - channel 可作为描述性分群维度，用于比较不同渠道的漏斗表现。
+  assumptions:
+  - 这是一份合成仿真数据，结论仅用于验证分析口径与工作流，不代表真实业务效果。
+  - 输入只覆盖漏斗相关事件流，不代表用户完整行为流，因此 stream_coverage 声明为 funnel_only。
+  - 同一用户的事件严格按 timestamp 判断先后，不补充同刻事件的隐含顺序。
+  - 同一用户可进行多次参与，每次新的 impression 代表一轮新的尝试；用户级整体漏斗仍以首次符合条件的 impression 入组一次。
+  - 实时宽表不筛转化窗口成熟度，包含 11 月 15–21 日的新曝光及未成熟用户；funnel-analysis skill 的正式报告仍按自身硬规则只把观察窗已结束的实体纳入主分母。
+  data_quality:
+  - 四个必需字段无缺失，时间列全部可解析。
+  - payment_amount 的缺失是结构性的：仅最终 pay_success 事件记录金额，其余阶段为空。
+  - reward_type 的缺失也是结构性的：仅 lottery_open 事件记录奖励类型，其余阶段为空。
+  - platform_revisit 的 payment_amount 与 reward_type 均为空，且不参与六阶段漏斗的严格顺序匹配。
+  - 用户可在事件表中出现多行，同一漏斗阶段也可重复出现；随机化或分析实体必须使用 user_id，不能用事件行数代替用户数。
+  limits:
+  - 漏斗分析只能描述阶段到达、相邻转化与流失，不能识别流失原因或做因果推断。
+  - 本数据没有实验分组，不能在本分析中给出 A/B 显著性结论。
+  - 由于 stream_coverage 为 funnel_only，不能判断用户流失后的去向。
+  - 渠道差异为描述性关联，可能包含构成差异和抽样波动，不构成渠道因果效应。
+  - 本次计划沿用渠道分群；reward_type 已进入数据源但未作为本次报告的确认分群维度。
+  - platform_revisit 已进入数据源，可用于独立的 7 日复访/留存分析，但本次漏斗报告只分析六个漏斗阶段。

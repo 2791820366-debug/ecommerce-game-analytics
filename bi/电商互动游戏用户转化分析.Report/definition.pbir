@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../电商互动游戏用户转化分析.SemanticModel"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+relationship d479500d-11a5-45ed-a000-9a6c810d20eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 日期表.Date
+	toColumn: LocalDateTable_f9302c03-691b-4310-b149-ec75bf307382.Date
+
+relationship 199a5537-436f-4a80-a28c-92e261aa8b4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 日期表.日期
+	toColumn: LocalDateTable_54a48113-9acb-490e-8fb2-f847b3550fb7.Date
+
+relationship 32c149f3-656b-10ca-4d09-4d194f9954a3
+	fromColumn: 'exercises ads_retention_7d'.base_date
+	toColumn: 日期表.日期
+
+relationship 393a77c5-e90d-43fe-ab73-46f65072a496
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'exercises dws_user_daily_funnel'.日期
+	toColumn: LocalDateTable_194e64bb-0bc0-4c4b-8f44-89b101439d6a.Date
+
+relationship d5e2f9e0-02cf-4c71-8765-4c4f0c23b27a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'exercises ads_egg_click_reward_conversion'.base_date
+	toColumn: LocalDateTable_a2824d83-2537-4cc7-b74e-f67fc632c1dd.Date
+
+relationship b85303c1-8211-4082-b4ea-fefb47bc3456
+	fromColumn: 'exercises dws_user_daily_funnel'.日期
+	toColumn: 日期表.日期
+
+relationship fc68b045-8b97-4350-8cd8-161e3c6cfb52
+	fromColumn: 'exercises ads_egg_click_reward_conversion'.base_date
+	toColumn: 日期表.日期
+
+relationship af98a4e5-ee68-43e0-a53a-0146ae4b5edf
+	fromColumn: 'exercises dws_user_daily_funnel'.reward_type
+	toColumn: 激励类型表.reward_type
+
+relationship b5eede0c-98f5-4337-ba10-3d726661a4c2
+	fromColumn: 'exercises ads_retention_7d'.reward_type
+	toColumn: 激励类型表.reward_type
+
+relationship 8d3e653c-dc65-455c-aacf-e4c0214e27b3
+	fromColumn: 'exercises ads_egg_click_reward_conversion'.reward_type
+	toColumn: 激励类型表.reward_type
+
+relationship 02242a1e-ebaf-4bb2-bf20-2de263495007
+	fromColumn: 'exercises ads_egg_click_reward_conversion'.egg_click_bucket
+	toColumn: 砸蛋分组表.砸蛋分组
+

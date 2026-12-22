@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "title": "电商互动游戏砸蛋活动漏斗分析",
+  "question": "用户从活动曝光到支付成功在哪些阶段流失最多，最弱的相邻条件转化环节是什么，并且不同渠道的漏斗表现如何？",
+  "findings": [
+    {
+      "template": "overall",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.STAGE.01",
+        "FUNNEL.STAGE.06",
+        "FUNNEL.QUALITY.COHORT"
+      ],
+      "title": "整体转化与观察口径",
+      "text": "共 39883 个实体进入「活动曝光」，3726 个完成「支付成功」；总体转化率 9.3%（95% Wilson 区间 9.1%–9.6%）。另有 20117 个已进入首步的实体因观察窗口未结束被排除。",
+      "claim_id": "C01"
+    },
+    {
+      "template": "weakest_transition",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.TRANS.04.05"
+      ],
+      "title": "条件转化最弱环节",
+      "text": "相邻步骤条件转化率最低的是「开奖 → 下单」：16731 个到达上一步的实体中有 4508 个继续，条件转化率 26.9%（95% 区间 26.3%–27.6%），该步流失 12223 个（条件流失率 73.1%）。",
+      "claim_id": "C02"
+    },
+    {
+      "template": "largest_loss",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.TRANS.04.05"
+      ],
+      "title": "绝对流失最大环节",
+      "text": "绝对流失人数最多的是「开奖 → 下单」：流失 12223 个，占全部入组实体的 30.6%，这是从总体规模看的优先级，不等同于条件流失率最高。",
+      "claim_id": "C03"
+    },
+    {
+      "template": "lag",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.LAG.CONVERSION"
+      ],
+      "title": "完整转化耗时",
+      "text": "3726 个完整转化实体的中位耗时 0.5 小时，第 75 百分位 8.3 小时，第 90 百分位 17.1 小时；耗时只描述已转化实体，受 7 天窗口限制。",
+      "claim_id": "C04"
+    },
+    {
+      "template": "trend",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.TREND.OVERALL"
+      ],
+      "title": "入组队列变化",
+      "text": "按入组日形成 14 个完整观察队列：2026-11-01 队列的最终转化率为 9.2%（n=2776），2026-11-14 队列为 9.0%（n=2854）。该变化是描述性的，包含抽样波动与队列构成差异。",
+      "claim_id": "C05"
+    },
+    {
+      "template": "segment_gap",
+      "section": "findings",
+      "evidence_ids": [
+        "FUNNEL.SEGMENT.CHANNEL.G01",
+        "FUNNEL.SEGMENT.CHANNEL.G03",
+        "FUNNEL.SEGMENT.CHANNEL.SUMMARY"
+      ],
+      "title": "分群描述性差异",
+      "text": "在「渠道」中，达到最小样本阈值 30 的组里，最终转化率最低的是「Push 通知」6.0%（n=7945），最高的是「搜索结果」14.1%（n=7953），相差 8.1 个百分点。该差异是描述性关联，不代表分群因素造成差异。",
+      "claim_id": "C06"
+    }
+  ],
+  "limitations": [
+    {
+      "template": "post_dropoff_not_requested",
+      "section": "limitations",
+      "evidence_ids": [
+        "FUNNEL.PATH.DROPOFF"
+      ],
+      "title": "本次未分析流失后去向",
+      "text": "本次计划没有要求分析流失后的下一步事件。",
+      "claim_id": "C07"
+    }
+  ],
+  "recommendations": [
+    {
+      "template": "recommendation_both",
+      "section": "recommendations",
+      "evidence_ids": [
+        "FUNNEL.TRANS.04.05",
+        "FUNNEL.TRANS.04.05"
+      ],
+      "title": "优先核查双视角瓶颈",
+      "text": "优先核查「开奖 → 下单」之后的体验与事件记录：它同时是条件流失率最高和绝对流失量最大的环节。",
+      "claim_id": "C08"
+    },
+    {
+      "template": "recommendation_cohort",
+      "section": "recommendations",
+      "evidence_ids": [
+        "FUNNEL.QUALITY.COHORT"
+      ],
+      "title": "先补齐观察窗口",
+      "text": "当前有 20117 个近期入组实体因观察窗口不足被排除；若这些近期队列是决策重点，应等待观察成熟或另设较短窗口后重新确认计划。",
+      "claim_id": "C09"
+    }
+  ],
+  "highlights": {
+    "weakest_transition_id": "FUNNEL.TRANS.04.05",
+    "largest_loss_transition_id": "FUNNEL.TRANS.04.05",
+    "post_dropoff_status": "not_requested",
+    "path_stage_transition_id": null
+  }
+}

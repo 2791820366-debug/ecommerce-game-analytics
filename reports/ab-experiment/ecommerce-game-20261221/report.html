@@ -1,0 +1,2270 @@
+<!doctype html>
+<html lang="zh-CN" data-report-ready="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="下单转化率固定周期多组 A/B 期末分析 — 固定周期 A/B 实验期末分析报告">
+  <title>下单转化率固定周期多组 A/B 期末分析｜AB 实验期末报告</title>
+  <style>/* Visual system for the AB fixed-horizon end-of-study report. */
+:root {
+  --ink: #1d2933;
+  --ink-soft: #50606c;
+  --muted: #74818b;
+  --paper: #f3f0e9;
+  --paper-deep: #e9e4d9;
+  --card: #fffdf9;
+  --line: #ded9ce;
+  --line-strong: #c8c3b8;
+  --navy: #172c3c;
+  --teal: #087f73;
+  --teal-soft: #dff1ed;
+  --amber: #c77a1a;
+  --amber-soft: #fff0d6;
+  --red: #b94736;
+  --red-soft: #f8e2dc;
+  --slate-soft: #e8ecee;
+  --shadow: 0 18px 50px rgba(27, 38, 45, 0.08);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 9% 3%, rgba(8, 127, 115, 0.11), transparent 25rem),
+    radial-gradient(circle at 96% 12%, rgba(199, 122, 26, 0.09), transparent 23rem),
+    var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(29, 41, 51, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 41, 51, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, #000, transparent 68%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+}
+
+#progressBar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), #e4a337);
+  transition: width 80ms linear;
+}
+
+.masthead {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 0 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand strong,
+.footer-brand strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.brand small {
+  display: block;
+  margin-top: -3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 11px;
+  background: var(--navy);
+  box-shadow: 0 8px 18px rgba(23, 44, 60, 0.22);
+}
+
+.brand-mark i {
+  display: block;
+  width: 5px;
+  border-radius: 5px 5px 2px 2px;
+  background: #f3d9a2;
+}
+
+.brand-mark i:nth-child(1) {
+  height: 9px;
+}
+
+.brand-mark i:nth-child(2) {
+  height: 16px;
+  background: #70c5b8;
+}
+
+.brand-mark i:nth-child(3) {
+  height: 12px;
+}
+
+.brand-mark.small {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 9px;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.pulse {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(8, 127, 115, 0.12);
+}
+
+.print-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(255, 253, 249, 0.7);
+  font: 650 12px var(--sans);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.print-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.print-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+main {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(350px, 0.65fr);
+  gap: 44px;
+  align-items: stretch;
+  padding: 54px 0 38px;
+}
+
+.eyebrow,
+.section-index,
+.card-kicker,
+.decision-kicker {
+  margin: 0;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  margin: 0 5px;
+  color: var(--amber);
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin: 20px 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.3vw, 72px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-question {
+  max-width: 790px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.54);
+  font-size: 12px;
+}
+
+.meta-chip b {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.decision-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+  padding: 30px;
+  overflow: hidden;
+  color: #f9f7f1;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.16), transparent 13rem),
+    var(--navy);
+  box-shadow: 0 26px 60px rgba(23, 44, 60, 0.22);
+}
+
+.decision-panel::after {
+  position: absolute;
+  right: -70px;
+  bottom: -100px;
+  width: 260px;
+  height: 260px;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.035), 0 0 0 56px rgba(255, 255, 255, 0.025);
+}
+
+.decision-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8d4cc;
+}
+
+.decision-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #73c4b7;
+  box-shadow: 0 0 0 4px rgba(115, 196, 183, 0.15);
+}
+
+.decision-label {
+  align-self: flex-start;
+  margin-top: 28px;
+  padding: 5px 11px;
+  color: #17303e;
+  border-radius: 7px;
+  background: #e8c781;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.decision-panel.tone-bad .decision-label {
+  color: #59251d;
+  background: #f0a18f;
+}
+
+.decision-panel.tone-warn .decision-label {
+  color: #58370e;
+  background: #f1c67d;
+}
+
+.decision-panel h2 {
+  position: relative;
+  z-index: 1;
+  margin: 16px 0 12px;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.decision-panel > p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #c9d3d8;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.decision-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: #aebcc3;
+  font-size: 11px;
+}
+
+.decision-foot a {
+  color: #ffffff;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.decision-foot a span {
+  display: inline-block;
+  margin-left: 3px;
+  color: #e8c781;
+  transition: transform 150ms ease;
+}
+
+.decision-foot a:hover span {
+  transform: translate(2px, 2px);
+}
+
+.key-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.76);
+  box-shadow: 0 14px 40px rgba(27, 38, 45, 0.045);
+}
+
+.figure-card {
+  position: relative;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.figure-card + .figure-card::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 0;
+  width: 1px;
+  content: "";
+  background: var(--line);
+}
+
+.figure-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.figure-card strong {
+  display: block;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.figure-card span {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.figure-card.tone-good strong {
+  color: var(--teal);
+}
+
+.figure-card.tone-bad strong {
+  color: var(--red);
+}
+
+.figure-card.tone-warn strong {
+  color: var(--amber);
+}
+
+.section-nav {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 6px;
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 253, 249, 0.6);
+  scrollbar-width: none;
+}
+
+.section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.section-nav a {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--ink-soft);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.section-nav a span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.section-nav a:hover {
+  color: var(--ink);
+  background: var(--card);
+}
+
+.report-section {
+  padding: 84px 0 20px;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.section-intro {
+  max-width: 690px;
+  margin: 0 0 4px auto;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.chart-card,
+.table-shell,
+.method-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.chart-card {
+  padding: 26px 28px 20px;
+  border-radius: 20px;
+}
+
+.chart-card.compact {
+  margin-top: 16px;
+  padding-bottom: 14px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.card-kicker {
+  color: var(--teal);
+  letter-spacing: 0.11em;
+}
+
+.card-heading h3 {
+  margin: 3px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-dot.good {
+  background: var(--teal);
+}
+
+.legend-dot.neutral {
+  background: #647481;
+}
+
+.legend-dot.bad {
+  background: var(--red);
+}
+
+.chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart text {
+  font-family: var(--sans);
+}
+
+.svg-axis-label {
+  fill: #566672;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.svg-tick,
+.svg-annotation {
+  fill: #75828b;
+  font-size: 10px;
+}
+
+.svg-row-label {
+  fill: #243440;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.svg-value,
+.svg-bar-value {
+  fill: #1e303d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.svg-pvalue,
+.svg-bar-detail,
+.svg-srm-detail {
+  fill: #6d7a83;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.svg-srm-label {
+  fill: #2a3a46;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.chart-note {
+  margin: 4px 0 0;
+  padding-top: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.insight-card {
+  position: relative;
+  padding: 22px 24px 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.68);
+}
+
+.insight-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: #8b99a3;
+}
+
+.insight-card.tone-good .insight-rule {
+  background: var(--teal);
+}
+
+.insight-card.tone-bad .insight-rule {
+  background: var(--red);
+}
+
+.insight-card.tone-warn .insight-rule {
+  background: var(--amber);
+}
+
+.insight-card h3 {
+  margin: 0 0 7px;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.insight-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.ref-row code,
+footer code {
+  padding: 2px 6px;
+  color: #53636e;
+  border: 1px solid #d8d6ce;
+  border-radius: 5px;
+  background: #f2f0e9;
+  font: 9px/1.5 var(--mono);
+}
+
+.table-shell {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.metric-table-block + .metric-table-block {
+  margin-top: 26px;
+}
+
+.metric-table-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 4px 12px;
+}
+
+.metric-table-heading h3 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.metric-table-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.metric-table-meta p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: right;
+}
+
+.table-note {
+  margin: 10px 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+table {
+  width: 100%;
+  min-width: 1020px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+table.comparison-table {
+  min-width: 1280px;
+}
+
+th,
+td {
+  padding: 16px 15px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #e8e3d9;
+}
+
+thead th {
+  color: #576671;
+  background: #f3f0e8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+th small,
+td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+td strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 780;
+}
+
+tbody tr {
+  transition: background 130ms ease;
+}
+
+tbody tr:hover {
+  background: #fbf7ee;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.control-row {
+  background: #f6f3eb;
+}
+
+.arm-tag {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 2px 6px;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.arm-tag.control {
+  background: var(--navy);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-pill.good {
+  color: #08695f;
+  border-color: #b9ddd7;
+  background: var(--teal-soft);
+}
+
+.status-pill.warn {
+  color: #8a5513;
+  border-color: #ecd09d;
+  background: var(--amber-soft);
+}
+
+.status-pill.bad {
+  color: #903527;
+  border-color: #efbcb1;
+  background: var(--red-soft);
+}
+
+.status-pill.neutral {
+  color: #566672;
+  border-color: #d4dbe0;
+  background: var(--slate-soft);
+}
+
+.quality-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+}
+
+.srm-score {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  color: #f8f6f0;
+  border-radius: 20px;
+  background: var(--navy);
+  box-shadow: var(--shadow);
+}
+
+.srm-score.tone-bad {
+  background: #5e2d26;
+}
+
+.srm-score.tone-warn {
+  background: #65461e;
+}
+
+.srm-score .card-kicker {
+  color: #a9d7cf;
+}
+
+.srm-metric strong {
+  display: block;
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.srm-metric span {
+  color: #aebdc4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.srm-score dl {
+  margin: 28px 0 0;
+}
+
+.srm-score dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+}
+
+.srm-score dt {
+  color: #aebdc4;
+}
+
+.srm-score dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+
+.srm-caveat {
+  margin: auto 0 0;
+  padding-top: 20px;
+  color: #bdc9ce;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.quality-claims {
+  margin-top: 16px;
+}
+
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.recommendation-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-top: 4px solid #8b99a3;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 12px 36px rgba(27, 38, 45, 0.055);
+}
+
+.recommendation-card.tone-good {
+  border-top-color: var(--teal);
+}
+
+.recommendation-card.tone-warn {
+  border-top-color: var(--amber);
+}
+
+.recommendation-card.tone-bad {
+  border-top-color: var(--red);
+}
+
+.recommendation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recommendation-number {
+  color: #b0aaa0;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.recommendation-card .condition {
+  margin: 20px 0 5px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.recommendation-card.tone-warn .condition {
+  color: var(--amber);
+}
+
+.recommendation-card.tone-bad .condition {
+  color: var(--red);
+}
+
+.recommendation-card h3 {
+  margin: 0 0 9px;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.recommendation-card .reason {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.recommendation-card .ref-row {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+}
+
+.method-card {
+  padding: 28px;
+  border-radius: 20px;
+}
+
+.method-list {
+  margin: 18px 0 0;
+}
+
+.method-list div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.method-list dt {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.method-list dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.method-card.limits ol {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: limits;
+}
+
+.method-card.limits li {
+  position: relative;
+  padding: 0 0 15px 34px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.75;
+  counter-increment: limits;
+}
+
+.method-card.limits li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+  border: 1px solid #b9d8d3;
+  border-radius: 50%;
+  content: counter(limits);
+  place-items: center;
+  font: 700 9px var(--mono);
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 86px;
+  padding: 28px 0 38px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand p {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+footer > a {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .reveal {
+  will-change: opacity, transform;
+}
+
+@media (max-width: 1020px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+  }
+
+  .decision-panel {
+    min-height: 300px;
+  }
+
+  .key-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figure-card:nth-child(3)::before {
+    display: none;
+  }
+
+  .figure-card:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .quality-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .srm-score {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 15px;
+  }
+
+  .masthead,
+  main {
+    width: min(100% - 28px, 1240px);
+  }
+
+  .masthead {
+    padding-top: 16px;
+  }
+
+  .brand small,
+  .report-state {
+    display: none;
+  }
+
+  .print-button {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .hero {
+    padding-top: 26px;
+  }
+
+  .hero h1 {
+    margin-top: 14px;
+    font-size: clamp(36px, 11vw, 54px);
+  }
+
+  .hero-question {
+    font-size: 15px;
+  }
+
+  .meta-row {
+    margin-top: 20px;
+  }
+
+  .decision-panel {
+    min-height: 0;
+    padding: 25px 22px;
+    border-radius: 20px;
+  }
+
+  .decision-foot {
+    margin-top: 28px;
+  }
+
+  .decision-foot > span {
+    display: none;
+  }
+
+  .figure-card {
+    padding: 18px;
+  }
+
+  .figure-card strong {
+    font-size: 26px;
+  }
+
+  .figure-card span {
+    white-space: normal;
+  }
+
+  .section-nav {
+    position: sticky;
+    top: 8px;
+    z-index: 15;
+    margin-top: 18px;
+    background: rgba(244, 241, 234, 0.94);
+    box-shadow: 0 8px 26px rgba(27, 38, 45, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .section-nav a {
+    flex: 0 0 auto;
+  }
+
+  .report-section {
+    padding-top: 64px;
+  }
+
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .section-intro {
+    margin-left: 0;
+  }
+
+  .metric-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .metric-table-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .metric-table-meta p {
+    text-align: left;
+  }
+
+  .chart-card,
+  .method-card {
+    padding: 22px 16px 16px;
+    border-radius: 16px;
+  }
+
+  .chart-card.compact {
+    padding-bottom: 8px;
+  }
+
+  .card-heading {
+    display: block;
+  }
+
+  .chart-legend {
+    justify-content: flex-start;
+    padding-top: 10px;
+  }
+
+  .chart-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .chart {
+    min-width: 700px;
+  }
+
+  .chart-rates {
+    min-width: 640px;
+  }
+
+  .chart-note {
+    margin-top: 10px;
+  }
+
+  .insight-grid,
+  .recommendation-grid,
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-card {
+    min-height: 0;
+  }
+
+  .recommendation-card .ref-row {
+    margin-top: 0;
+  }
+
+  .method-list div {
+    grid-template-columns: 88px 1fr;
+  }
+
+  footer {
+    align-items: flex-start;
+    margin-top: 64px;
+  }
+
+  footer > a {
+    white-space: nowrap;
+  }
+
+  .footer-brand p {
+    max-width: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11px;
+  }
+
+  body::before,
+  .page-progress,
+  .print-button,
+  .section-nav,
+  footer > a {
+    display: none !important;
+  }
+
+  .masthead,
+  main {
+    width: 100%;
+  }
+
+  .masthead {
+    padding-top: 0;
+  }
+
+  .hero {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    padding: 20px 0 18px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .decision-panel {
+    min-height: 0;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .decision-panel h2 {
+    font-size: 19px;
+  }
+
+  .key-figures {
+    grid-template-columns: repeat(4, 1fr);
+    box-shadow: none;
+  }
+
+  .figure-card:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .figure-card:nth-child(3)::before {
+    display: block;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .report-section {
+    padding-top: 30px;
+    break-inside: avoid;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .chart-card,
+  .table-shell,
+  .method-card,
+  .recommendation-card {
+    box-shadow: none;
+  }
+
+  .chart-card {
+    padding: 16px;
+    break-inside: avoid;
+  }
+
+  .chart {
+    min-width: 0;
+  }
+
+  .chart-wrap {
+    overflow: visible;
+  }
+
+  .insight-card,
+  .recommendation-card,
+  .method-card {
+    break-inside: avoid;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 8px;
+  }
+
+  table.comparison-table {
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
+  }
+
+  footer {
+    margin-top: 30px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="返回报告顶部">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>
+        <strong>Experiment Signal</strong>
+        <small>固定周期 A/B · 期末报告</small>
+      </span>
+    </a>
+    <div class="masthead-actions">
+      <span class="report-state"><span class="pulse"></span>证据已校验</span>
+      <button class="print-button" type="button" id="printButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2m-10-4h10v7H7z"/></svg>
+        打印 / 保存 PDF
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">FIXED-HORIZON EXPERIMENT REPORT <span>·</span> ecommerce-game-ad-202611</p>
+        <h1>下单转化率固定周期多组 A/B 期末分析</h1>
+        <p class="hero-question">“首页 Banner”、“Push 通知”、“搜索结果”、“好友分享”、“积分商城”分别相比“无广告”是否改变了下单转化率？</p>
+        <div class="meta-row" aria-label="报告基本信息">
+          <span class="meta-chip">
+            <b>观察窗口</b>
+              2026-11-01 — 2026-11-14
+          </span>
+          <span class="meta-chip"><b>随机化单元</b>211896 个用户</span>
+          <span class="meta-chip"><b>输入粒度</b>用户汇总</span>
+          <span class="meta-chip"><b>比较方式</b>各实验组 vs 公共对照组</span>
+        </div>
+      </div>
+
+      <aside class="decision-panel tone-good reveal" aria-labelledby="decisionLabel">
+        <div class="decision-kicker">
+          <span class="decision-dot"></span>
+          <span id="decisionLabel">核心判断</span>
+        </div>
+        <span class="decision-label">有条件推进</span>
+        <h2>“首页 Banner”、“Push 通知”、“搜索结果”、“好友分享”、“积分商城”的下单转化率提升具有统计证据，可以进入小步验证。</h2>
+        <p>建议先补齐护栏指标和最小业务提升门槛，再分阶段增加流量；当前结果不支持跳过这些条件直接全量。</p>
+        <div class="decision-foot">
+          <span>结论基于证据账本自动校验</span>
+          <a href="#recommendations">查看建议 <span aria-hidden="true">↘</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="key-figures reveal" aria-label="核心数字">
+      <article class="figure-card tone-neutral">
+        <p>对照组</p>
+        <strong>12.48%</strong>
+        <span>无广告 · 4407/35316</span>
+      </article>
+      <article class="figure-card tone-good">
+        <p>下单转化率最高组</p>
+        <strong>14.30%</strong>
+        <span>首页 Banner · 5050/35316</span>
+      </article>
+      <article class="figure-card tone-good">
+        <p>最高组相对变化</p>
+        <strong>+14.59%</strong>
+        <span>+1.82 个百分点 · Holm p = &lt;0.0001</span>
+      </article>
+      <article class="figure-card tone-good">
+        <p>期末 SRM</p>
+        <strong>未检测到失衡</strong>
+        <span>p = 1.000 · 211,896 个随机化用户</span>
+      </article>
+    </section>
+
+    <nav class="section-nav reveal" aria-label="报告目录">
+      <a href="#primary"><span>01</span>主指标</a>
+      <a href="#comparison"><span>02</span>各组比较</a>
+      <a href="#quality"><span>03</span>SRM 与数据质量</a>
+      <a href="#recommendations"><span>04</span>条件式建议</a>
+      <a href="#method"><span>05</span>口径与局限</a>
+    </nav>
+
+    <section class="report-section reveal" id="primary">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">01 / PRIMARY OUTCOME</p>
+          <h2>下单转化率</h2>
+        </div>
+        <p class="section-intro">全部随机分配用户中 is_converted=1 的用户占比；未下单用户保留在分母。效应定义为实验组相对对照组的变化；本报告将“统计信号”与“能否全量”分开判断。</p>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">效应与不确定性</span>
+            <h3>相对对照组的差值 · 森林图</h3>
+          </div>
+          <div class="chart-legend" aria-label="图例">
+            <span><i class="legend-dot good"></i>显著有利</span>
+            <span><i class="legend-dot neutral"></i>未显著</span>
+            <span><i class="legend-dot bad"></i>显著不利</span>
+          </div>
+        </div>
+        <div class="chart-wrap"><svg class="chart chart-forest" viewBox="0 0 980 398" role="img" aria-label="下单转化率相对对照组的差值及 95% 置信区间"><rect width="980" height="100%" fill="none"/><line x1="238.0" y1="48" x2="238.0" y2="351" stroke="#dde3e8" stroke-width="1"/><text x="238.0" y="375" text-anchor="middle" class="svg-tick">-0.3%</text><line x1="348.5" y1="48" x2="348.5" y2="351" stroke="#dde3e8" stroke-width="1"/><text x="348.5" y="375" text-anchor="middle" class="svg-tick">0.4%</text><line x1="459.0" y1="48" x2="459.0" y2="351" stroke="#dde3e8" stroke-width="1"/><text x="459.0" y="375" text-anchor="middle" class="svg-tick">1.2%</text><line x1="569.5" y1="48" x2="569.5" y2="351" stroke="#dde3e8" stroke-width="1"/><text x="569.5" y="375" text-anchor="middle" class="svg-tick">1.9%</text><line x1="680.0" y1="48" x2="680.0" y2="351" stroke="#dde3e8" stroke-width="1"/><text x="680.0" y="375" text-anchor="middle" class="svg-tick">2.6%</text><line x1="280.8" y1="42" x2="280.8" y2="351" stroke="#24313d" stroke-width="1.5" stroke-dasharray="5 5"/><text x="280.8" y="32" text-anchor="middle" class="svg-annotation">无差异</text><text x="18" y="32" class="svg-axis-label">实验组</text><text x="238" y="32" class="svg-axis-label">相对对照组差值</text><text x="714" y="32" class="svg-axis-label">Holm 校正后</text><text x="18" y="85" class="svg-row-label">首页 Banner</text><line x1="483.1" y1="80" x2="637.2" y2="80" stroke="#087f73" stroke-width="3" stroke-linecap="round" opacity="0.55"/><line x1="483.1" y1="74" x2="483.1" y2="86" stroke="#087f73" stroke-width="2"/><line x1="637.2" y1="74" x2="637.2" y2="86" stroke="#087f73" stroke-width="2"/><circle cx="560.2" cy="80" r="6.5" fill="#087f73" stroke="#ffffff" stroke-width="2"/><text x="714" y="85" class="svg-value">+1.82 个百分点</text><text x="828" y="85" class="svg-pvalue">p = &lt;0.0001 · 显著</text><text x="18" y="139" class="svg-row-label">Push 通知</text><line x1="426.6" y1="134" x2="579.9" y2="134" stroke="#087f73" stroke-width="3" stroke-linecap="round" opacity="0.55"/><line x1="426.6" y1="128" x2="426.6" y2="140" stroke="#087f73" stroke-width="2"/><line x1="579.9" y1="128" x2="579.9" y2="140" stroke="#087f73" stroke-width="2"/><circle cx="503.2" cy="134" r="6.5" fill="#087f73" stroke="#ffffff" stroke-width="2"/><text x="714" y="139" class="svg-value">+1.45 个百分点</text><text x="828" y="139" class="svg-pvalue">p = &lt;0.0001 · 显著</text><text x="18" y="193" class="svg-row-label">搜索结果</text><line x1="431.0" y1="188" x2="584.2" y2="188" stroke="#087f73" stroke-width="3" stroke-linecap="round" opacity="0.55"/><line x1="431.0" y1="182" x2="431.0" y2="194" stroke="#087f73" stroke-width="2"/><line x1="584.2" y1="182" x2="584.2" y2="194" stroke="#087f73" stroke-width="2"/><circle cx="507.6" cy="188" r="6.5" fill="#087f73" stroke="#ffffff" stroke-width="2"/><text x="714" y="193" class="svg-value">+1.48 个百分点</text><text x="828" y="193" class="svg-pvalue">p = &lt;0.0001 · 显著</text><text x="18" y="247" class="svg-row-label">好友分享</text><line x1="415.0" y1="242" x2="568.0" y2="242" stroke="#087f73" stroke-width="3" stroke-linecap="round" opacity="0.55"/><line x1="415.0" y1="236" x2="415.0" y2="248" stroke="#087f73" stroke-width="2"/><line x1="568.0" y1="236" x2="568.0" y2="248" stroke="#087f73" stroke-width="2"/><circle cx="491.5" cy="242" r="6.5" fill="#087f73" stroke="#ffffff" stroke-width="2"/><text x="714" y="247" class="svg-value">+1.37 个百分点</text><text x="828" y="247" class="svg-pvalue">p = &lt;0.0001 · 显著</text><text x="18" y="301" class="svg-row-label">积分商城</text><line x1="442.2" y1="296" x2="595.6" y2="296" stroke="#087f73" stroke-width="3" stroke-linecap="round" opacity="0.55"/><line x1="442.2" y1="290" x2="442.2" y2="302" stroke="#087f73" stroke-width="2"/><line x1="595.6" y1="290" x2="595.6" y2="302" stroke="#087f73" stroke-width="2"/><circle cx="518.9" cy="296" r="6.5" fill="#087f73" stroke="#ffffff" stroke-width="2"/><text x="714" y="301" class="svg-value">+1.55 个百分点</text><text x="828" y="301" class="svg-pvalue">p = &lt;0.0001 · 显著</text></svg></div>
+        <p class="chart-note">圆点为组间差值，横线为单个比较的 95% 置信区间；检验统计量、原始 p 值与 Holm 校正 p 值见下方比较表。是否显著以 Holm 校正后的 p 值为准。</p>
+      </div>
+
+      <div class="chart-card compact">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">绝对水平</span>
+            <h3>各组下单转化率与样本基数</h3>
+          </div>
+        </div>
+        <div class="chart-wrap"><svg class="chart chart-rates" viewBox="0 0 980 374" role="img" aria-label="下单转化率分组对比"><line x1="205.0" y1="38" x2="205.0" y2="336" stroke="#dde3e8" stroke-width="1"/><text x="205.0" y="358" text-anchor="middle" class="svg-tick">0%</text><line x1="343.8" y1="38" x2="343.8" y2="336" stroke="#dde3e8" stroke-width="1"/><text x="343.8" y="358" text-anchor="middle" class="svg-tick">4%</text><line x1="482.5" y1="38" x2="482.5" y2="336" stroke="#dde3e8" stroke-width="1"/><text x="482.5" y="358" text-anchor="middle" class="svg-tick">9%</text><line x1="621.2" y1="38" x2="621.2" y2="336" stroke="#dde3e8" stroke-width="1"/><text x="621.2" y="358" text-anchor="middle" class="svg-tick">13%</text><line x1="760.0" y1="38" x2="760.0" y2="336" stroke="#dde3e8" stroke-width="1"/><text x="760.0" y="358" text-anchor="middle" class="svg-tick">17%</text><text x="18" y="27" class="svg-axis-label">组别</text><text x="205" y="27" class="svg-axis-label">下单转化率</text><text x="18" y="74" class="svg-row-label">无广告</text><rect x="205" y="56" width="403.6" height="24" rx="4" fill="#263746" opacity="0.9"/><text x="618.6" y="73" class="svg-bar-value">12.48%</text><text x="694.6" y="73" class="svg-bar-detail">4407/35316</text><text x="18" y="120" class="svg-row-label">首页 Banner</text><rect x="205" y="102" width="462.5" height="24" rx="4" fill="#0b8d80" opacity="0.9"/><text x="677.5" y="119" class="svg-bar-value">14.30%</text><text x="753.5" y="119" class="svg-bar-detail">5050/35316</text><text x="18" y="166" class="svg-row-label">Push 通知</text><rect x="205" y="148" width="450.5" height="24" rx="4" fill="#0b8d80" opacity="0.9"/><text x="665.5" y="165" class="svg-bar-value">13.93%</text><text x="741.5" y="165" class="svg-bar-detail">4919/35316</text><text x="18" y="212" class="svg-row-label">搜索结果</text><rect x="205" y="194" width="451.4" height="24" rx="4" fill="#0b8d80" opacity="0.9"/><text x="666.4" y="211" class="svg-bar-value">13.96%</text><text x="742.4" y="211" class="svg-bar-detail">4929/35316</text><text x="18" y="258" class="svg-row-label">好友分享</text><rect x="205" y="240" width="448.0" height="24" rx="4" fill="#0b8d80" opacity="0.9"/><text x="663.0" y="257" class="svg-bar-value">13.85%</text><text x="739.0" y="257" class="svg-bar-detail">4892/35316</text><text x="18" y="304" class="svg-row-label">积分商城</text><rect x="205" y="286" width="453.8" height="24" rx="4" fill="#0b8d80" opacity="0.9"/><text x="668.8" y="303" class="svg-bar-value">14.03%</text><text x="744.8" y="303" class="svg-bar-detail">4955/35316</text></svg></div>
+      </div>
+
+      <div class="insight-grid">
+          <article class="insight-card tone-neutral">
+            <div class="insight-rule"></div>
+            <h3>下单转化率总览</h3>
+            <p>对照组的下单转化率为 12.48%（4407/35316）。5 个实验组中，最高的是“首页 Banner”，为 14.30%（5050/35316）。</p>
+            <div class="ref-row">
+<code>cvr:control</code><code>cvr:vs:1</code><code>cvr:vs:2</code><code>cvr:vs:3</code><code>cvr:vs:4</code><code>cvr:vs:5</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>首页 Banner</h3>
+            <p>首页 Banner的下单转化率为 14.30%（5050/35316），较对照组提高 1.82 个百分点，相对变化 +14.59%；差值的单个比较 95% CI 为 [1.32, 2.32] 个百分点，检验统计量 z = 7.105，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>cvr:vs:1</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>Push 通知</h3>
+            <p>Push 通知的下单转化率为 13.93%（4919/35316），较对照组提高 1.45 个百分点，相对变化 +11.62%；差值的单个比较 95% CI 为 [0.95, 1.95] 个百分点，检验统计量 z = 5.691，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>cvr:vs:2</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>搜索结果</h3>
+            <p>搜索结果的下单转化率为 13.96%（4929/35316），较对照组提高 1.48 个百分点，相对变化 +11.84%；差值的单个比较 95% CI 为 [0.98, 1.98] 个百分点，检验统计量 z = 5.799，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>cvr:vs:3</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>好友分享</h3>
+            <p>好友分享的下单转化率为 13.85%（4892/35316），较对照组提高 1.37 个百分点，相对变化 +11.01%；差值的单个比较 95% CI 为 [0.87, 1.87] 个百分点，检验统计量 z = 5.397，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>cvr:vs:4</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>积分商城</h3>
+            <p>积分商城的下单转化率为 14.03%（4955/35316），较对照组提高 1.55 个百分点，相对变化 +12.43%；差值的单个比较 95% CI 为 [1.05, 2.05] 个百分点，检验统计量 z = 6.081，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>cvr:vs:5</code>            </div>
+          </article>
+          <article class="insight-card tone-neutral">
+            <div class="insight-rule"></div>
+            <h3>总GMV总览</h3>
+            <p>对照组的总GMV为 ¥12.49（—/35316）。5 个实验组中，最高的是“首页 Banner”，为 ¥13.75（—/35316）。</p>
+            <div class="ref-row">
+<code>total_gmv:control</code><code>total_gmv:vs:1</code><code>total_gmv:vs:2</code><code>total_gmv:vs:3</code><code>total_gmv:vs:4</code><code>total_gmv:vs:5</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>首页 Banner</h3>
+            <p>首页 Banner的总GMV为 ¥13.75（—/35316），较对照组提高 ¥1.26，相对变化 +10.10%；差值的单个比较 95% CI 为 [¥0.70, ¥1.82]，检验统计量 t(df=70,584.7) = 4.430，原始 p = &lt;0.0001，Holm 校正后 p = &lt;0.0001。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>total_gmv:vs:1</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>Push 通知</h3>
+            <p>Push 通知的总GMV为 ¥13.56（—/35316），较对照组提高 ¥1.07，相对变化 +8.55%；差值的单个比较 95% CI 为 [¥0.51, ¥1.63]，检验统计量 t(df=70,585.7) = 3.752，原始 p = 0.0002，Holm 校正后 p = 0.0007。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>total_gmv:vs:2</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>搜索结果</h3>
+            <p>搜索结果的总GMV为 ¥13.43（—/35316），较对照组提高 ¥0.94，相对变化 +7.50%；差值的单个比较 95% CI 为 [¥0.38, ¥1.49]，检验统计量 t(df=70,619.1) = 3.310，原始 p = 0.0009，Holm 校正后 p = 0.0019。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>total_gmv:vs:3</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>好友分享</h3>
+            <p>好友分享的总GMV为 ¥13.28（—/35316），较对照组提高 ¥0.79，相对变化 +6.29%；差值的单个比较 95% CI 为 [¥0.23, ¥1.34]，检验统计量 t(df=70,625.4) = 2.786，原始 p = 0.0053，Holm 校正后 p = 0.0053。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>total_gmv:vs:4</code>            </div>
+          </article>
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>积分商城</h3>
+            <p>积分商城的总GMV为 ¥13.55（—/35316），较对照组提高 ¥1.06，相对变化 +8.49%；差值的单个比较 95% CI 为 [¥0.50, ¥1.62]，检验统计量 t(df=70,604.0) = 3.735，原始 p = 0.0002，Holm 校正后 p = 0.0007。方向有利，且通过 Holm 校正后的显著性门槛。</p>
+            <div class="ref-row">
+<code>total_gmv:vs:5</code>            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="comparison">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">02 / ARM COMPARISON</p>
+          <h2>各实验组与对照组</h2>
+        </div>
+        <p class="section-intro">5 个实验组共享同一个对照组。每个指标内对 5 个比较做 Holm 校正，并逐项列出检验统计量、原始 p 值、校正后 p 值与 95% 置信区间。</p>
+      </div>
+
+      <div class="metric-table-block">
+        <div class="metric-table-heading">
+          <div>
+            <span class="card-kicker">PRIMARY OUTCOME</span>
+            <h3>下单转化率</h3>
+          </div>
+          <div class="metric-table-meta">
+            <span class="status-pill good">主指标</span>
+            <p>全部随机分配用户中 is_converted=1 的用户占比；未下单用户保留在分母</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">实验组</th>
+                  <th scope="col">随机用户</th>
+<th scope="col">成功用户</th>                  <th scope="col">下单转化率<small>组内值 · 95% CI</small></th>
+                  <th scope="col">相对对照组差值<small>95% CI</small></th>
+                  <th scope="col">相对变化</th>
+                  <th scope="col">检验统计量</th>
+                  <th scope="col">原始 p</th>
+                  <th scope="col">Holm 校正 p</th>
+                  <th scope="col">判断</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="control-row">
+                  <td><span class="arm-tag control">对照</span><strong>无广告</strong></td>
+                  <td>35,316</td>
+<td>4,407</td>                  <td>
+                    <strong>12.48%</strong>
+                    <small>12.14% — 12.83%</small>
+                  </td>
+                  <td>基准</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="status-pill neutral">基准</span></td>
+                </tr>
+                <tr data-evidence-id="cvr:vs:1">
+                  <td><strong>首页 Banner</strong><small>group 1</small></td>
+                  <td>35,316</td>
+<td>5,050</td>                  <td>
+                    <strong>14.30%</strong>
+                    <small>13.94% — 14.67%</small>
+                  </td>
+                  <td>
+                    <strong>+1.82 个百分点</strong>
+                    <small>[1.32, 2.32] 个百分点</small>
+                  </td>
+                  <td>+14.59%</td>
+                  <td><strong>z = 7.105</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="cvr:vs:2">
+                  <td><strong>Push 通知</strong><small>group 2</small></td>
+                  <td>35,316</td>
+<td>4,919</td>                  <td>
+                    <strong>13.93%</strong>
+                    <small>13.57% — 14.29%</small>
+                  </td>
+                  <td>
+                    <strong>+1.45 个百分点</strong>
+                    <small>[0.95, 1.95] 个百分点</small>
+                  </td>
+                  <td>+11.62%</td>
+                  <td><strong>z = 5.691</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="cvr:vs:3">
+                  <td><strong>搜索结果</strong><small>group 3</small></td>
+                  <td>35,316</td>
+<td>4,929</td>                  <td>
+                    <strong>13.96%</strong>
+                    <small>13.60% — 14.32%</small>
+                  </td>
+                  <td>
+                    <strong>+1.48 个百分点</strong>
+                    <small>[0.98, 1.98] 个百分点</small>
+                  </td>
+                  <td>+11.84%</td>
+                  <td><strong>z = 5.799</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="cvr:vs:4">
+                  <td><strong>好友分享</strong><small>group 4</small></td>
+                  <td>35,316</td>
+<td>4,892</td>                  <td>
+                    <strong>13.85%</strong>
+                    <small>13.50% — 14.22%</small>
+                  </td>
+                  <td>
+                    <strong>+1.37 个百分点</strong>
+                    <small>[0.87, 1.87] 个百分点</small>
+                  </td>
+                  <td>+11.01%</td>
+                  <td><strong>z = 5.397</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="cvr:vs:5">
+                  <td><strong>积分商城</strong><small>group 5</small></td>
+                  <td>35,316</td>
+<td>4,955</td>                  <td>
+                    <strong>14.03%</strong>
+                    <small>13.67% — 14.40%</small>
+                  </td>
+                  <td>
+                    <strong>+1.55 个百分点</strong>
+                    <small>[1.05, 2.05] 个百分点</small>
+                  </td>
+                  <td>+12.43%</td>
+                  <td><strong>z = 6.081</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">比例指标使用合并比例的双侧 z 检验；连续指标使用 Welch 双侧 t 检验，并给出 Welch–Satterthwaite 自由度。置信区间为单个比较的 95% CI；显著性以 Holm 校正后 p &lt; 0.05 为准。</p>
+      </div>
+      <div class="metric-table-block">
+        <div class="metric-table-heading">
+          <div>
+            <span class="card-kicker">GUARDRAIL</span>
+            <h3>总GMV</h3>
+          </div>
+          <div class="metric-table-meta">
+            <span class="status-pill neutral">护栏指标</span>
+            <p>全部随机分配用户 payment_amount 之和；等样本量下组间总额比较与用户级支付金额均值 Welch 检验等价</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">实验组</th>
+                  <th scope="col">随机用户</th>
+                  <th scope="col">总GMV<small>组内值 · 95% CI</small></th>
+                  <th scope="col">相对对照组差值<small>95% CI</small></th>
+                  <th scope="col">相对变化</th>
+                  <th scope="col">检验统计量</th>
+                  <th scope="col">原始 p</th>
+                  <th scope="col">Holm 校正 p</th>
+                  <th scope="col">判断</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="control-row">
+                  <td><span class="arm-tag control">对照</span><strong>无广告</strong></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥12.49</strong>
+                    <small>¥12.10 — ¥12.88</small>
+                  </td>
+                  <td>基准</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="status-pill neutral">基准</span></td>
+                </tr>
+                <tr data-evidence-id="total_gmv:vs:1">
+                  <td><strong>首页 Banner</strong><small>group 1</small></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥13.75</strong>
+                    <small>¥13.35 — ¥14.15</small>
+                  </td>
+                  <td>
+                    <strong>+¥1.26</strong>
+                    <small>[¥0.70, ¥1.82]</small>
+                  </td>
+                  <td>+10.10%</td>
+                  <td><strong>t(df=70,584.7) = 4.430</strong></td>
+                  <td><strong>&lt;0.0001</strong></td>
+                  <td><strong>&lt;0.0001</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="total_gmv:vs:2">
+                  <td><strong>Push 通知</strong><small>group 2</small></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥13.56</strong>
+                    <small>¥13.16 — ¥13.96</small>
+                  </td>
+                  <td>
+                    <strong>+¥1.07</strong>
+                    <small>[¥0.51, ¥1.63]</small>
+                  </td>
+                  <td>+8.55%</td>
+                  <td><strong>t(df=70,585.7) = 3.752</strong></td>
+                  <td><strong>0.0002</strong></td>
+                  <td><strong>0.0007</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="total_gmv:vs:3">
+                  <td><strong>搜索结果</strong><small>group 3</small></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥13.43</strong>
+                    <small>¥13.03 — ¥13.82</small>
+                  </td>
+                  <td>
+                    <strong>+¥0.94</strong>
+                    <small>[¥0.38, ¥1.49]</small>
+                  </td>
+                  <td>+7.50%</td>
+                  <td><strong>t(df=70,619.1) = 3.310</strong></td>
+                  <td><strong>0.0009</strong></td>
+                  <td><strong>0.0019</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="total_gmv:vs:4">
+                  <td><strong>好友分享</strong><small>group 4</small></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥13.28</strong>
+                    <small>¥12.88 — ¥13.67</small>
+                  </td>
+                  <td>
+                    <strong>+¥0.79</strong>
+                    <small>[¥0.23, ¥1.34]</small>
+                  </td>
+                  <td>+6.29%</td>
+                  <td><strong>t(df=70,625.4) = 2.786</strong></td>
+                  <td><strong>0.0053</strong></td>
+                  <td><strong>0.0053</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+                <tr data-evidence-id="total_gmv:vs:5">
+                  <td><strong>积分商城</strong><small>group 5</small></td>
+                  <td>35,316</td>
+                  <td>
+                    <strong>¥13.55</strong>
+                    <small>¥13.15 — ¥13.95</small>
+                  </td>
+                  <td>
+                    <strong>+¥1.06</strong>
+                    <small>[¥0.50, ¥1.62]</small>
+                  </td>
+                  <td>+8.49%</td>
+                  <td><strong>t(df=70,604.0) = 3.735</strong></td>
+                  <td><strong>0.0002</strong></td>
+                  <td><strong>0.0007</strong><small>Holm 校正</small></td>
+                  <td>
+                    <span class="status-pill good">显著有利</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">比例指标使用合并比例的双侧 z 检验；连续指标使用 Welch 双侧 t 检验，并给出 Welch–Satterthwaite 自由度。置信区间为单个比较的 95% CI；显著性以 Holm 校正后 p &lt; 0.05 为准。</p>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="quality">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">03 / VALIDITY &amp; SRM</p>
+          <h2>样本比例与数据粒度</h2>
+        </div>
+        <p class="section-intro">先确认实验分配是否可信，再解释指标高低。期末 SRM 在随机化单元层面计算，事件行数不进入检验。</p>
+      </div>
+
+      <div class="quality-layout">
+        <div class="chart-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">期末样本比例检验</span>
+              <h3>观察人数 vs 计划期望人数</h3>
+            </div>
+            <span class="status-pill good">未检测到失衡</span>
+          </div>
+          <div class="chart-wrap"><svg class="chart chart-srm" viewBox="0 0 980 330" role="img" aria-label="各组观察人数与计划期望人数"><line x1="62" y1="242.0" x2="920" y2="242.0" stroke="#dde3e8" stroke-width="1"/><text x="52" y="246.0" text-anchor="end" class="svg-tick">0</text><line x1="62" y1="197.0" x2="920" y2="197.0" stroke="#dde3e8" stroke-width="1"/><text x="52" y="201.0" text-anchor="end" class="svg-tick">11,301</text><line x1="62" y1="152.0" x2="920" y2="152.0" stroke="#dde3e8" stroke-width="1"/><text x="52" y="156.0" text-anchor="end" class="svg-tick">22,602</text><line x1="62" y1="107.0" x2="920" y2="107.0" stroke="#dde3e8" stroke-width="1"/><text x="52" y="111.0" text-anchor="end" class="svg-tick">33,903</text><line x1="62" y1="62.0" x2="920" y2="62.0" stroke="#dde3e8" stroke-width="1"/><text x="52" y="66.0" text-anchor="end" class="svg-tick">45,204</text><text x="62" y="34" class="svg-axis-label">随机化用户数</text><rect x="101.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="93.5" y1="101.4" x2="173.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="133.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="133.5" y="269" text-anchor="middle" class="svg-srm-label">无广告</text><text x="133.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><rect x="244.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="236.5" y1="101.4" x2="316.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="276.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="276.5" y="269" text-anchor="middle" class="svg-srm-label">首页 Banner</text><text x="276.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><rect x="387.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="379.5" y1="101.4" x2="459.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="419.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="419.5" y="269" text-anchor="middle" class="svg-srm-label">Push 通知</text><text x="419.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><rect x="530.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="522.5" y1="101.4" x2="602.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="562.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="562.5" y="269" text-anchor="middle" class="svg-srm-label">搜索结果</text><text x="562.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><rect x="673.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="665.5" y1="101.4" x2="745.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="705.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="705.5" y="269" text-anchor="middle" class="svg-srm-label">好友分享</text><text x="705.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><rect x="816.5" y="101.4" width="64.0" height="140.6" rx="6" fill="#0b8d80" opacity="0.9"/><line x1="808.5" y1="101.4" x2="888.5" y2="101.4" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="848.5" y="92.4" text-anchor="middle" class="svg-bar-value">35,316</text><text x="848.5" y="269" text-anchor="middle" class="svg-srm-label">积分商城</text><text x="848.5" y="289" text-anchor="middle" class="svg-srm-detail">计划 35316</text><line x1="656" y1="26" x2="684" y2="26" stroke="#f3a712" stroke-width="2.5" stroke-dasharray="5 4"/><text x="692" y="30" class="svg-annotation">计划期望人数</text><rect x="814" y="18" width="16" height="14" rx="3" fill="#0b8d80"/><text x="838" y="30" class="svg-annotation">观察人数</text></svg></div>
+          <p class="chart-note">卡方拟合优度检验；警戒阈值 p &lt; 0.01，严重失衡阈值 p &lt; 0.001。期望人数 = 全部随机化用户 × 计划分配比例。</p>
+        </div>
+
+        <aside class="srm-score tone-good">
+          <p class="card-kicker">SRM RESULT</p>
+          <div class="srm-metric">
+            <strong>1.000</strong>
+            <span>p-value</span>
+          </div>
+          <dl>
+            <div><dt>检验统计量</dt><dd>χ² = 0.000</dd></div>
+            <div><dt>自由度</dt><dd>5</dd></div>
+            <div><dt>随机化用户</dt><dd>211896</dd></div>
+            <div><dt>检验方法</dt><dd>卡方拟合优度</dd></div>
+          </dl>
+          <p class="srm-caveat">通过 SRM 只代表期末累计人数与计划比例相容，不代表曝光日志和埋点已被完全验证。</p>
+        </aside>
+      </div>
+
+      <div class="insight-grid quality-claims">
+          <article class="insight-card tone-good">
+            <div class="insight-rule"></div>
+            <h3>期末样本比例（SRM）</h3>
+            <p>期末 SRM 使用 211,896 个去重随机化单元，按计划比例检验各组的期末人数，结果为“未检测到失衡”（χ² = 0.000，df = 5，p = 1.000）。这说明期末累计人数与计划比例相容，但不能替代对曝光日志、埋点和随机化实现的全面验证。</p>
+            <div class="ref-row">
+<code>srm</code>            </div>
+          </article>
+          <article class="insight-card tone-neutral">
+            <div class="insight-rule"></div>
+            <h3>用户级汇总输入</h3>
+            <p>输入已是用户级汇总表，共 211,896 行、211,896 个随机化单元。</p>
+            <div class="ref-row">
+<code>source</code>            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="recommendations">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">04 / CONDITIONAL ACTION</p>
+          <h2>有条件地行动</h2>
+        </div>
+        <p class="section-intro">这些建议不是自动的上线指令。每条建议都写明触发条件、行动和证据依据，便于在业务门槛明确后更新。</p>
+      </div>
+
+      <div class="recommendation-grid">
+        <article class="recommendation-card tone-good">
+          <div class="recommendation-top">
+            <span class="recommendation-number">01</span>
+            <span class="status-pill good">优先行动</span>
+          </div>
+          <p class="condition">若考虑推进“首页 Banner”</p>
+          <h3>先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。</h3>
+          <p class="reason">下单转化率差值为 +1.82 个百分点，95% CI 为 [1.32, 2.32] 个百分点，Holm 校正后 p = &lt;0.0001。</p>
+          <div class="ref-row">
+<code>cvr:vs:1</code><code>plan:guardrails</code><code>plan:decision</code>          </div>
+        </article>
+        <article class="recommendation-card tone-good">
+          <div class="recommendation-top">
+            <span class="recommendation-number">02</span>
+            <span class="status-pill good">优先行动</span>
+          </div>
+          <p class="condition">若考虑推进“Push 通知”</p>
+          <h3>先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。</h3>
+          <p class="reason">下单转化率差值为 +1.45 个百分点，95% CI 为 [0.95, 1.95] 个百分点，Holm 校正后 p = &lt;0.0001。</p>
+          <div class="ref-row">
+<code>cvr:vs:2</code><code>plan:guardrails</code><code>plan:decision</code>          </div>
+        </article>
+        <article class="recommendation-card tone-good">
+          <div class="recommendation-top">
+            <span class="recommendation-number">03</span>
+            <span class="status-pill good">优先行动</span>
+          </div>
+          <p class="condition">若考虑推进“搜索结果”</p>
+          <h3>先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。</h3>
+          <p class="reason">下单转化率差值为 +1.48 个百分点，95% CI 为 [0.98, 1.98] 个百分点，Holm 校正后 p = &lt;0.0001。</p>
+          <div class="ref-row">
+<code>cvr:vs:3</code><code>plan:guardrails</code><code>plan:decision</code>          </div>
+        </article>
+        <article class="recommendation-card tone-good">
+          <div class="recommendation-top">
+            <span class="recommendation-number">04</span>
+            <span class="status-pill good">优先行动</span>
+          </div>
+          <p class="condition">若考虑推进“好友分享”</p>
+          <h3>先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。</h3>
+          <p class="reason">下单转化率差值为 +1.37 个百分点，95% CI 为 [0.87, 1.87] 个百分点，Holm 校正后 p = &lt;0.0001。</p>
+          <div class="ref-row">
+<code>cvr:vs:4</code><code>plan:guardrails</code><code>plan:decision</code>          </div>
+        </article>
+        <article class="recommendation-card tone-good">
+          <div class="recommendation-top">
+            <span class="recommendation-number">05</span>
+            <span class="status-pill good">优先行动</span>
+          </div>
+          <p class="condition">若考虑推进“积分商城”</p>
+          <h3>先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。</h3>
+          <p class="reason">下单转化率差值为 +1.55 个百分点，95% CI 为 [1.05, 2.05] 个百分点，Holm 校正后 p = &lt;0.0001。</p>
+          <div class="ref-row">
+<code>cvr:vs:5</code><code>plan:guardrails</code><code>plan:decision</code>          </div>
+        </article>
+        <article class="recommendation-card tone-neutral">
+          <div class="recommendation-top">
+            <span class="recommendation-number">06</span>
+            <span class="status-pill neutral">条件检查</span>
+          </div>
+          <p class="condition">把统计提升解释为业务收益前</p>
+          <h3>补充可接受的最小业务提升幅度、实施成本与风险标准。</h3>
+          <p class="reason">本次计划未约定业务门槛，因此报告只能判断统计证据，不能替代投入产出或上线决策。</p>
+          <div class="ref-row">
+<code>plan:decision</code>          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="method">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">05 / METHOD &amp; LIMITS</p>
+          <h2>口径、方法与局限</h2>
+        </div>
+        <p class="section-intro">阅读结论时需要同时看到计算方法与数据边界。数字来自固定脚本，结论通过证据编号回指计算结果。</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="card-kicker">方法与口径</span>
+          <dl class="method-list">
+            <div><dt>分析窗口</dt><dd>文件覆盖的完整观察周期</dd></div>
+            <div><dt>主指标公式</dt><dd>全部随机分配用户中 is_converted=1 的用户占比；未下单用户保留在分母</dd></div>
+            <div><dt>组间效应</dt><dd>实验组比例 - 对照组比例</dd></div>
+            <div><dt>置信区间</dt><dd>Newcombe-Wilson 95% 区间（单个比较）</dd></div>
+            <div><dt>显著性检验</dt><dd>合并比例的双侧 z 检验</dd></div>
+            <div><dt>多重比较</dt><dd>每个指标内，对所有实验组相对对照组的 p 值做 Holm 校正；判定规则：Holm 校正后 p &lt; 0.05</dd></div>
+          </dl>
+        </article>
+
+        <article class="method-card limits">
+          <span class="card-kicker">阅读边界</span>
+          <ol>
+            <li>观察窗口为文件覆盖的完整周期，不能自动外推到更长周期的留存、复购或新奇效应。</li>
+            <li>期末 SRM 只验证累计分配人数；用户汇总输入无法直接验证曝光日志、页面埋点或用户全程分组一致性。</li>
+            <li>各比较的 95% 置信区间为单个比较区间；显著性判断使用每个指标内的 Holm 校正 p 值。</li>
+            <li>统计显著不等于业务显著；报告不包含成本、实施风险或未测量的长期影响。</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <strong>Experiment Signal</strong>
+          <p>由 <code>ab-experiment</code> 固定流程生成 · 证据与结论可追溯</p>
+        </div>
+      </div>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </main>
+  <script>// Progressive enhancement for the fixed-horizon A/B report.
+(() => {
+  const root = document.documentElement;
+  root.classList.add("js-ready");
+
+  const progress = document.getElementById("progressBar");
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    if (progress) progress.style.width = `${(ratio * 100).toFixed(1)}%`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  const printButton = document.getElementById("printButton");
+  if (printButton) {
+    printButton.addEventListener("click", () => window.print());
+  }
+
+  const revealItems = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries, instance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            instance.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -7% 0px", threshold: 0.06 }
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  }
+})();
+</script>
+</body>
+</html>

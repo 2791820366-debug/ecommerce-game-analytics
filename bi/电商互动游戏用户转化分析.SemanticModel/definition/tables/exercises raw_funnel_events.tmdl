@@ -1,0 +1,60 @@
+table 'exercises raw_funnel_events'
+	lineageTag: 7d85d4ee-d324-4707-8b55-b28061eaeb66
+
+	column user_id
+		dataType: string
+		lineageTag: bb3fa740-6cc4-4137-9a95-385072f57c3d
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_time_raw
+		dataType: string
+		lineageTag: 8d714910-1f22-4c10-89d6-5e04f3956c9d
+		summarizeBy: none
+		sourceColumn: event_time_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column behavior_type
+		dataType: string
+		lineageTag: 104df7f0-2018-4a00-bc61-e2c6c6adff71
+		summarizeBy: none
+		sourceColumn: behavior_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 0334e41c-ba5d-4863-b1b3-590705f5e7ab
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount_raw
+		dataType: string
+		lineageTag: 1d9f5d34-025c-477d-bd22-221d32f3bb7d
+		summarizeBy: none
+		sourceColumn: payment_amount_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column reward_type
+		dataType: string
+		lineageTag: f1fcb1da-210f-43f1-8f19-8e6fe832c3c2
+		summarizeBy: none
+		sourceColumn: reward_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'exercises raw_funnel_events' = m
+		mode: import
+		source =
+				let
+				    源 = MySQL.Database("localhost", "exercises", [ReturnSingleDatabase=true]),
+				    exercises_raw_funnel_events = 源{[Schema="exercises",Item="raw_funnel_events"]}[Data]
+				in
+				    exercises_raw_funnel_events
+

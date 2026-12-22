@@ -1,0 +1,8 @@
+interface:
+  display_name: "Funnel Analysis"
+  short_description: "从事件明细生成可追溯、可离线阅读的漏斗分析 HTML 报告"
+  brand_color: "#0F766E"
+  default_prompt: "使用 $funnel-analysis 分析这份事件数据，先给出 draft plan 让我确认。"
+
+policy:
+  allow_implicit_invocation: true

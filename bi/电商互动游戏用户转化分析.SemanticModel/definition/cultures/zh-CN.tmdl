@@ -1,0 +1,4808 @@
+cultureInfo zh-CN
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "exercises_ads_retention_7d": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "exercises ads_retention_7d": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "exercise ads_retention_7d": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.base_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "ConceptualProperty": "base_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "base date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "base_date": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "base moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "base period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "exercises_ads_retention_7d.reward_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "ConceptualProperty": "reward_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "reward type": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "reward_type": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "type": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "reward category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "reward brand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "reward class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.base_activity_uv": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "ConceptualProperty": "base_activity_uv"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "base activity uv": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "base_activity_uv": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "uv": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "activity uv": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.day_7_revisit_uv": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "ConceptualProperty": "day7_revisit_uv"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day 7 revisit uv": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "day7_revisit_uv": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "uv": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "revisit uv": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "7 revisit uv": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.日期": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "ConceptualProperty": "日期"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "exercises_ads_retention_7d.日期.日期层次结构": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期层次结构": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.日期.年": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "年"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "年": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 年": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.日期.季度": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "季度"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "季度": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 季度": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.日期.月份": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "月份"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "月份": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 月份": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d.日期.日": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises ads_retention_7d",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "日"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 日": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期表": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "日期表.date.日期层次结构": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "Date",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期层次结构": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.date.年": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "Date",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "年"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "年": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date 年": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment 年": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period 年": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.date.季度": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "Date",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "季度"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "季度": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date 季度": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment 季度": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period 季度": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.date.月份": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "Date",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "月份"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "月份": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date 月份": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment 月份": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period 月份": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.date.日": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "Date",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "日"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date 日": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment 日": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period 日": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.日期": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "ConceptualProperty": "日期"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "日期表.日期.日期层次结构": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期层次结构": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.日期.年": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "年"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "年": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 年": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.日期.季度": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "季度"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "季度": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 季度": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.日期.月份": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "月份"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "月份": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 月份": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "日期表.日期.日": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "日期表",
+			          "VariationSource": "日期",
+			          "VariationSet": "变体",
+			          "Hierarchy": "日期层次结构",
+			          "HierarchyLevel": "日"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "日期 日": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "激励类型表": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "激励类型表"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "激励类型表": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "exercises dws_user_daily_funnel": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "exercise dws_user_daily_funnel": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.user_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "user_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "user id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "user_id": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "user": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "user identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "user identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "user identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "user credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "operator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "worker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "employer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "manipulator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "handler": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "manager": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.日期": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "日期"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "日期": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "exercises_dws_user_daily_funnel.event_hour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "event_hour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "event hour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "event_hour": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "event period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "event era": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "event epoch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "event age": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.reward_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "reward_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "reward type": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "reward_type": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "type": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "reward category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "reward variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "reward brand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "reward class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_pay_success": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_pay_success"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is pay success": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_pay_success": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "success": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "pay success": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "is pay achievement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "is pay accomplishment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "is pay realization": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "is pay attainment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "pay achievement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "pay accomplishment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "pay realization": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "pay attainment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "is pay victory": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is pay triumph": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.daily_gmv": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "daily_gmv"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "daily gmv": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "daily_gmv": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_exposure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_exposure"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is exposure": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_exposure": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "exposure": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "is introduction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "is acquaintance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "introduction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "acquaintance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "is contact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "is experience": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "contact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "experience": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "is revelation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "is disclosure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_enter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_enter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is enter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_enter": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_egg_click": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_egg_click"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is egg click": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_egg_click": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "click": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "egg click": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "is egg clack": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is egg tick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is egg snap": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is egg clunk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "egg clack": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "egg tick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "egg snap": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "egg clunk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "clack": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "tick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_lottery_open": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_lottery_open"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is lottery open": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_lottery_open": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "open": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "lottery open": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "sweeping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.is_order_place": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "is_order_place"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is order place": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_order_place": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "place": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "order place": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "is order residence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "is order apartment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "is order habitation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "order residence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "order apartment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "order habitation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "is order home": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is order dwelling": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is order room": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "is order domicile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel.egg_click_times": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "exercises dws_user_daily_funnel",
+			          "ConceptualProperty": "egg_click_times"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "egg click times": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "egg click time": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "egg_click_times": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "click times": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "click time": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "egg clack time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "egg tick time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "egg snap time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "egg clunk time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "clack time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "tick time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "snap time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "clunk time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "砸蛋分组表": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "砸蛋分组表"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "砸蛋分组表": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "砸蛋分组表.分组ID": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "砸蛋分组表",
+			          "ConceptualProperty": "分组ID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "分组ID": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "砸蛋分组表.砸蛋分组": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "砸蛋分组表",
+			          "ConceptualProperty": "砸蛋分组"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "砸蛋分组": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "日期表_日期_月份_has_日期表_日期_日": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.月份": {
+			          "Target": {
+			            "Entity": "日期表.日期.月份"
+			          }
+			        },
+			        "日期表.日期.日": {
+			          "Target": {
+			            "Entity": "日期表.日期.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.月份"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_日"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.日"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_have_月份"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.日期.日"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_are_in_月份2"
+			        }
+			      ]
+			    },
+			    "日期表_日期_季度_has_日期表_日期_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.季度": {
+			          "Target": {
+			            "Entity": "日期表.日期.季度"
+			          }
+			        },
+			        "日期表.日期.月份": {
+			          "Target": {
+			            "Entity": "日期表.日期.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.季度"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_月份1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.月份"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_季度1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.日期.月份"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_are_in_季度2"
+			        }
+			      ]
+			    },
+			    "日期表_日期_年_has_日期表_日期_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.年": {
+			          "Target": {
+			            "Entity": "日期表.日期.年"
+			          }
+			        },
+			        "日期表.日期.季度": {
+			          "Target": {
+			            "Entity": "日期表.日期.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.年"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "年_have_季度1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.季度"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_年1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.日期.季度"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_are_in_年2"
+			        }
+			      ]
+			    },
+			    "日期表_日期_日期层次结构_has_日期表_日期_日": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.日期.日期层次结构"
+			          }
+			        },
+			        "日期表.日期.日": {
+			          "Target": {
+			            "Entity": "日期表.日期.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_日1"
+			        }
+			      ]
+			    },
+			    "日期表_日期_日期层次结构_has_日期表_日期_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.日期.日期层次结构"
+			          }
+			        },
+			        "日期表.日期.月份": {
+			          "Target": {
+			            "Entity": "日期表.日期.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_月份1"
+			        }
+			      ]
+			    },
+			    "日期表_日期_日期层次结构_has_日期表_日期_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.日期.日期层次结构"
+			          }
+			        },
+			        "日期表.日期.季度": {
+			          "Target": {
+			            "Entity": "日期表.日期.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_季度1"
+			        }
+			      ]
+			    },
+			    "日期表_日期_日期层次结构_has_日期表_日期_年": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.日期.日期层次结构"
+			          }
+			        },
+			        "日期表.日期.年": {
+			          "Target": {
+			            "Entity": "日期表.日期.年"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_年1"
+			        }
+			      ]
+			    },
+			    "日期表_日期_has_日期层次结构": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.日期": {
+			          "Target": {
+			            "Entity": "日期表.日期"
+			          }
+			        },
+			        "日期表.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.日期.日期层次结构"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.日期"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期.日期层次结构"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期_have_日期层次结构1"
+			        }
+			      ]
+			    },
+			    "日期表_date_月份_has_日期表_date_日": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.月份": {
+			          "Target": {
+			            "Entity": "日期表.date.月份"
+			          }
+			        },
+			        "日期表.date.日": {
+			          "Target": {
+			            "Entity": "日期表.date.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.月份"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_日1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.日"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_have_月份1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.date.日"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.date.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_are_in_月份1"
+			        }
+			      ]
+			    },
+			    "日期表_date_季度_has_日期表_date_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.季度": {
+			          "Target": {
+			            "Entity": "日期表.date.季度"
+			          }
+			        },
+			        "日期表.date.月份": {
+			          "Target": {
+			            "Entity": "日期表.date.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.季度"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_月份2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.月份"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_季度2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.date.月份"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.date.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_are_in_季度1"
+			        }
+			      ]
+			    },
+			    "日期表_date_年_has_日期表_date_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.年": {
+			          "Target": {
+			            "Entity": "日期表.date.年"
+			          }
+			        },
+			        "日期表.date.季度": {
+			          "Target": {
+			            "Entity": "日期表.date.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.年"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "年_have_季度2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.季度"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_年2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "日期表.date.季度"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "日期表.date.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_are_in_年1"
+			        }
+			      ]
+			    },
+			    "日期表_date_日期层次结构_has_日期表_date_日": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.date.日期层次结构"
+			          }
+			        },
+			        "日期表.date.日": {
+			          "Target": {
+			            "Entity": "日期表.date.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_日2"
+			        }
+			      ]
+			    },
+			    "日期表_date_日期层次结构_has_日期表_date_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.date.日期层次结构"
+			          }
+			        },
+			        "日期表.date.月份": {
+			          "Target": {
+			            "Entity": "日期表.date.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_月份2"
+			        }
+			      ]
+			    },
+			    "日期表_date_日期层次结构_has_日期表_date_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.date.日期层次结构"
+			          }
+			        },
+			        "日期表.date.季度": {
+			          "Target": {
+			            "Entity": "日期表.date.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_季度2"
+			        }
+			      ]
+			    },
+			    "日期表_date_日期层次结构_has_日期表_date_年": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.date.日期层次结构"
+			          }
+			        },
+			        "日期表.date.年": {
+			          "Target": {
+			            "Entity": "日期表.date.年"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_年2"
+			        }
+			      ]
+			    },
+			    "日期表_date_has_日期层次结构": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表.date": {
+			          "Target": {
+			            "Entity": "日期表.date"
+			          }
+			        },
+			        "日期表.date.日期层次结构": {
+			          "Target": {
+			            "Entity": "日期表.date.日期层次结构"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表.date"
+			            },
+			            "Object": {
+			              "Role": "日期表.date.日期层次结构"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_日期层次结构"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_月份_has_exercises_ads_retention_7d_日期_日": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.月份": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.月份"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.日": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_日2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_have_月份2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日_are_in_月份"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_季度_has_exercises_ads_retention_7d_日期_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.季度": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.季度"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.月份": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_月份3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_have_季度3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "月份_are_in_季度"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_年_has_exercises_ads_retention_7d_日期_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.年": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.年"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.季度": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.年"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "年_have_季度3"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_have_年3"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "季度_are_in_年"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_日期层次结构_has_exercises_ads_retention_7d_日期_日": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日期层次结构"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.日": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.日"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_日3"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_日期层次结构_has_exercises_ads_retention_7d_日期_月份": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日期层次结构"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.月份": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.月份"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.月份"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_月份3"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_日期层次结构_has_exercises_ads_retention_7d_日期_季度": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日期层次结构"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.季度": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.季度"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.季度"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_季度3"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_日期层次结构_has_exercises_ads_retention_7d_日期_年": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日期层次结构"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.年": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.年"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期.日期层次结构"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.年"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期层次结构_have_年3"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_日期_has_日期层次结构": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d.日期": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期.日期层次结构": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期.日期层次结构"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d.日期"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期.日期层次结构"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期_have_日期层次结构2"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_激励类型表": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "激励类型表": {
+			          "Target": {
+			            "Entity": "激励类型表"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "激励类型表"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_激励类型表"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "激励类型表"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "激励类型表_have_exercises_dws_user_daily_funnels"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_日期表": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "日期表"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_日期表"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_exercises_dws_user_daily_funnels"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_日期表": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "日期表"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_日期表"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_exercises_ads_retention_7ds"
+			        }
+			      ]
+			    },
+			    "砸蛋分组表_has_砸蛋分组": {
+			      "Binding": {
+			        "ConceptualEntity": "砸蛋分组表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "砸蛋分组表": {
+			          "Target": {
+			            "Entity": "砸蛋分组表"
+			          }
+			        },
+			        "砸蛋分组表.砸蛋分组": {
+			          "Target": {
+			            "Entity": "砸蛋分组表.砸蛋分组"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "砸蛋分组表"
+			            },
+			            "Object": {
+			              "Role": "砸蛋分组表.砸蛋分组"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "砸蛋分组表_have_砸蛋分组"
+			        }
+			      ]
+			    },
+			    "砸蛋分组表_has_分组ID": {
+			      "Binding": {
+			        "ConceptualEntity": "砸蛋分组表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "砸蛋分组表": {
+			          "Target": {
+			            "Entity": "砸蛋分组表"
+			          }
+			        },
+			        "砸蛋分组表.分组ID": {
+			          "Target": {
+			            "Entity": "砸蛋分组表.分组ID"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "砸蛋分组表"
+			            },
+			            "Object": {
+			              "Role": "砸蛋分组表.分组ID"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "砸蛋分组表_have_分组IDs"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_egg_click_times": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.egg_click_times": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.egg_click_times"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.egg_click_times"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_egg_click_times"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_order_place": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_order_place": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_order_place"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_order_place"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_order_places"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_reward_use": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_reward_use": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_reward_use"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_reward_use"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_reward_uses"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_reward_get": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_reward_get": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_reward_get"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_reward_get"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_reward_gets"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_lottery_open": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_lottery_open": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_lottery_open"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_lottery_open"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_lottery_opens"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_egg_click": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_egg_click": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_egg_click"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_egg_click"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_egg_clicks"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_enter": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_enter": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_enter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_enter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_enter"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_exposure": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_exposure": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_exposure"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_exposure"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_exposures"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_daily_gmv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.daily_gmv": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.daily_gmv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.daily_gmv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_daily_gmvs"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_is_pay_success": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.is_pay_success": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.is_pay_success"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.is_pay_success"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_is_pay_successes"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_event_hour": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.event_hour": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.event_hour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.event_hour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_event_hours"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_日期": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.日期": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.日期"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.日期"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_日期"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_user_id": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "exercises_dws_user_daily_funnel.user_id": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel.user_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel.user_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_user_ids"
+			        },
+			        {
+			          "Verb": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel.user_id"
+			            },
+			            "Verbs": [
+			              {
+			                "use": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.75,
+			          "ID": "user_ids_use_exercises_dws_user_daily_funnels"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel.user_id"
+			            },
+			            "Object": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "user_ids_have_exercises_dws_user_daily_funnels"
+			        }
+			      ]
+			    },
+			    "激励类型表_has_激励类型": {
+			      "Binding": {
+			        "ConceptualEntity": "激励类型表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "激励类型表": {
+			          "Target": {
+			            "Entity": "激励类型表"
+			          }
+			        },
+			        "激励类型表.激励类型": {
+			          "Target": {
+			            "Entity": "激励类型表.激励类型"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "激励类型表"
+			            },
+			            "Object": {
+			              "Role": "激励类型表.激励类型"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "激励类型表_have_激励类型"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_饼图专用GMV": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.饼图专用GMV": {
+			          "Target": {
+			            "Entity": "dax.饼图专用GMV"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.饼图专用GMV"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_饼图专用GMV"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_支付用户数": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.支付用户数": {
+			          "Target": {
+			            "Entity": "dax.支付用户数"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.支付用户数"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_支付用户数"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_开奖用户数": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.开奖用户数": {
+			          "Target": {
+			            "Entity": "dax.开奖用户数"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.开奖用户数"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_开奖用户数"
+			        }
+			      ]
+			    },
+			    "砸蛋分组表_has_dax_开奖支付转化率含总计": {
+			      "Binding": {
+			        "ConceptualEntity": "砸蛋分组表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "砸蛋分组表": {
+			          "Target": {
+			            "Entity": "砸蛋分组表"
+			          }
+			        },
+			        "dax.开奖支付转化率含总计": {
+			          "Target": {
+			            "Entity": "dax.开奖支付转化率含总计"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "砸蛋分组表"
+			            },
+			            "Object": {
+			              "Role": "dax.开奖支付转化率含总计"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "砸蛋分组表_have_开奖支付转化率含总计"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_开奖支付转化率含总计": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.开奖支付转化率含总计": {
+			          "Target": {
+			            "Entity": "dax.开奖支付转化率含总计"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.开奖支付转化率含总计"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_开奖支付转化率含总计"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_用户累计砸蛋次数": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.用户累计砸蛋次数": {
+			          "Target": {
+			            "Entity": "dax.用户累计砸蛋次数"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.用户累计砸蛋次数"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_用户累计砸蛋次数"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_开奖支付转化率": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.开奖支付转化率": {
+			          "Target": {
+			            "Entity": "dax.开奖支付转化率"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.开奖支付转化率"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_开奖支付转化率"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_累计砸蛋次数": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.累计砸蛋次数": {
+			          "Target": {
+			            "Entity": "dax.累计砸蛋次数"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.累计砸蛋次数"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_累计砸蛋次数"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_当日砸蛋总数": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.当日砸蛋总数": {
+			          "Target": {
+			            "Entity": "dax.当日砸蛋总数"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.当日砸蛋总数"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_当日砸蛋总数"
+			        }
+			      ]
+			    },
+			    "日期表_has_日期": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        },
+			        "日期表.日期": {
+			          "Target": {
+			            "Entity": "日期表.日期"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "日期表.日期"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_日期"
+			        }
+			      ]
+			    },
+			    "日期表_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        },
+			        "日期表.date": {
+			          "Target": {
+			            "Entity": "日期表.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "日期表.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_dates"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_日期": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.日期": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.日期"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.日期"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_日期"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_day_7_revisit_uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.day_7_revisit_uv": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.day_7_revisit_uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.day_7_revisit_uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_day_7_revisit_uv"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_base_activity_uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.base_activity_uv": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.base_activity_uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.base_activity_uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_base_activity_uv"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_reward_type": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.reward_type": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.reward_type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.reward_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_reward_types"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_base_date": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.base_date": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.base_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d.base_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_base_dates"
+			        }
+			      ]
+			    },
+			    "日期表_has_dax_折线图动态每日7日留存": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        },
+			        "dax.折线图动态每日7日留存": {
+			          "Target": {
+			            "Entity": "dax.折线图动态每日7日留存"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "dax.折线图动态每日7日留存"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_折线图动态每日7日留存"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_dax_折线图动态每日7日留存": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "dax.折线图动态每日7日留存": {
+			          "Target": {
+			            "Entity": "dax.折线图动态每日7日留存"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "dax.折线图动态每日7日留存"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_折线图动态每日7日留存"
+			        }
+			      ]
+			    },
+			    "日期表_has_dax_折线图动态每日GMV": {
+			      "Binding": {
+			        "ConceptualEntity": "日期表"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "日期表": {
+			          "Target": {
+			            "Entity": "日期表"
+			          }
+			        },
+			        "dax.折线图动态每日GMV": {
+			          "Target": {
+			            "Entity": "dax.折线图动态每日GMV"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "日期表"
+			            },
+			            "Object": {
+			              "Role": "dax.折线图动态每日GMV"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "日期表_have_折线图动态每日GMV"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_折线图动态每日GMV": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.折线图动态每日GMV": {
+			          "Target": {
+			            "Entity": "dax.折线图动态每日GMV"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.折线图动态每日GMV"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_折线图动态每日GMV"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_dax_活动用户7日留存率增长率": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "dax.活动用户7日留存率增长率": {
+			          "Target": {
+			            "Entity": "dax.活动用户7日留存率增长率"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "dax.活动用户7日留存率增长率"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_活动用户7日留存率增长率"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_has_dax_活动用户7日留存率": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "dax.活动用户7日留存率": {
+			          "Target": {
+			            "Entity": "dax.活动用户7日留存率"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_ads_retention_7d"
+			            },
+			            "Object": {
+			              "Role": "dax.活动用户7日留存率"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_ads_retention_7ds_have_活动用户7日留存率"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_激励支付GMV": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.激励支付GMV": {
+			          "Target": {
+			            "Entity": "dax.激励支付GMV"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.激励支付GMV"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_激励支付GMV"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_下单uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.下单uv": {
+			          "Target": {
+			            "Entity": "dax.下单uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.下单uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_下单uv"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_支付uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.支付uv": {
+			          "Target": {
+			            "Entity": "dax.支付uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.支付uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_支付uv"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_使用激励uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.使用激励uv": {
+			          "Target": {
+			            "Entity": "dax.使用激励uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.使用激励uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_使用激励uv"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_开奖UV": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.开奖UV": {
+			          "Target": {
+			            "Entity": "dax.开奖UV"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.开奖UV"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_开奖UV"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_参与砸蛋uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.参与砸蛋uv": {
+			          "Target": {
+			            "Entity": "dax.参与砸蛋uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.参与砸蛋uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_参与砸蛋uv"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_活动访问uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.活动访问uv": {
+			          "Target": {
+			            "Entity": "dax.活动访问uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.活动访问uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_活动访问uv"
+			        }
+			      ]
+			    },
+			    "exercises_dws_user_daily_funnel_has_dax_曝光uv": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises dws_user_daily_funnel"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_dws_user_daily_funnel": {
+			          "Target": {
+			            "Entity": "exercises_dws_user_daily_funnel"
+			          }
+			        },
+			        "dax.曝光uv": {
+			          "Target": {
+			            "Entity": "dax.曝光uv"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "exercises_dws_user_daily_funnel"
+			            },
+			            "Object": {
+			              "Role": "dax.曝光uv"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "exercises_dws_user_daily_funnels_have_曝光uv"
+			        }
+			      ]
+			    },
+			    "exercises_ads_retention_7d_is_based_on_base_date": {
+			      "Binding": {
+			        "ConceptualEntity": "exercises ads_retention_7d"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "exercises_ads_retention_7d": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d"
+			          }
+			        },
+			        "exercises_ads_retention_7d.base_date": {
+			          "Target": {
+			            "Entity": "exercises_ads_retention_7d.base_date"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "When": {
+			          "Role": "exercises_ads_retention_7d.base_date"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Verbs": [
+			              {
+			                "base": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "exercises_ads_retention_7d"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.9,
+			          "ID": "exercises_ads_retention_7ds_are_based_on_base_dates"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

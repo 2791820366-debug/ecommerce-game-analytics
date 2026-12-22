@@ -1,0 +1,26 @@
+status: draft
+experiment_id: ecommerce-game-ad-202611
+title: 下单转化率固定周期多组 A/B 期末分析
+question: “首页 Banner”、“Push 通知”、“搜索结果”、“好友分享”、“积分商城”分别相比“无广告”是否改变了下单转化率？
+window:
+  mode: full_file
+control: '0'
+treatments:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+allocation_ratio:
+  '0': 1
+  '1': 1
+  '2': 1
+  '3': 1
+  '4': 1
+  '5': 1
+primary_metric: cvr
+guardrails:
+- total_gmv
+decision:
+  minimum_relative_lift: null
+  notes: "未设最小业务门槛；total_gmv 本次作为辅助指标纳入期末报告，在 skill 计划结构中由 guardrails 字段承载。"

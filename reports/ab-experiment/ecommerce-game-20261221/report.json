@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "experiment": {
+    "id": "ecommerce-game-ad-202611",
+    "title": "下单转化率固定周期多组 A/B 期末分析",
+    "question": "“首页 Banner”、“Push 通知”、“搜索结果”、“好友分享”、“积分商城”分别相比“无广告”是否改变了下单转化率？",
+    "window": {
+      "mode": "full_file"
+    },
+    "decision": {
+      "minimum_relative_lift": null,
+      "notes": "未设最小业务门槛；total_gmv 本次作为辅助指标纳入期末报告，在 skill 计划结构中由 guardrails 字段承载。"
+    }
+  },
+  "decision": {
+    "code": "conditional_advance",
+    "label": "有条件推进",
+    "headline": "“首页 Banner”、“Push 通知”、“搜索结果”、“好友分享”、“积分商城”的下单转化率提升具有统计证据，可以进入小步验证。",
+    "summary": "建议先补齐护栏指标和最小业务提升门槛，再分阶段增加流量；当前结果不支持跳过这些条件直接全量。",
+    "tone": "good"
+  },
+  "key_figures": [
+    {
+      "label": "对照组",
+      "value": "12.48%",
+      "detail": "无广告 · 4407/35316",
+      "tone": "neutral"
+    },
+    {
+      "label": "下单转化率最高组",
+      "value": "14.30%",
+      "detail": "首页 Banner · 5050/35316",
+      "tone": "good"
+    },
+    {
+      "label": "最高组相对变化",
+      "value": "+14.59%",
+      "detail": "+1.82 个百分点 · Holm p = <0.0001",
+      "tone": "good"
+    },
+    {
+      "label": "期末 SRM",
+      "value": "未检测到失衡",
+      "detail": "p = 1.000 · 211,896 个随机化用户",
+      "tone": "good"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_srm",
+      "title": "期末样本比例（SRM）",
+      "text": "期末 SRM 使用 211,896 个去重随机化单元，按计划比例检验各组的期末人数，结果为“未检测到失衡”（χ² = 0.000，df = 5，p = 1.000）。这说明期末累计人数与计划比例相容，但不能替代对曝光日志、埋点和随机化实现的全面验证。",
+      "evidence_refs": [
+        "srm"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_grain",
+      "title": "用户级汇总输入",
+      "text": "输入已是用户级汇总表，共 211,896 行、211,896 个随机化单元。",
+      "evidence_refs": [
+        "source"
+      ],
+      "tone": "neutral"
+    },
+    {
+      "id": "claim_cvr_overview",
+      "title": "下单转化率总览",
+      "text": "对照组的下单转化率为 12.48%（4407/35316）。5 个实验组中，最高的是“首页 Banner”，为 14.30%（5050/35316）。",
+      "evidence_refs": [
+        "cvr:control",
+        "cvr:vs:1",
+        "cvr:vs:2",
+        "cvr:vs:3",
+        "cvr:vs:4",
+        "cvr:vs:5"
+      ],
+      "tone": "neutral"
+    },
+    {
+      "id": "claim_cvr_1",
+      "title": "首页 Banner",
+      "text": "首页 Banner的下单转化率为 14.30%（5050/35316），较对照组提高 1.82 个百分点，相对变化 +14.59%；差值的单个比较 95% CI 为 [1.32, 2.32] 个百分点，检验统计量 z = 7.105，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "cvr:vs:1"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_cvr_2",
+      "title": "Push 通知",
+      "text": "Push 通知的下单转化率为 13.93%（4919/35316），较对照组提高 1.45 个百分点，相对变化 +11.62%；差值的单个比较 95% CI 为 [0.95, 1.95] 个百分点，检验统计量 z = 5.691，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "cvr:vs:2"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_cvr_3",
+      "title": "搜索结果",
+      "text": "搜索结果的下单转化率为 13.96%（4929/35316），较对照组提高 1.48 个百分点，相对变化 +11.84%；差值的单个比较 95% CI 为 [0.98, 1.98] 个百分点，检验统计量 z = 5.799，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "cvr:vs:3"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_cvr_4",
+      "title": "好友分享",
+      "text": "好友分享的下单转化率为 13.85%（4892/35316），较对照组提高 1.37 个百分点，相对变化 +11.01%；差值的单个比较 95% CI 为 [0.87, 1.87] 个百分点，检验统计量 z = 5.397，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "cvr:vs:4"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_cvr_5",
+      "title": "积分商城",
+      "text": "积分商城的下单转化率为 14.03%（4955/35316），较对照组提高 1.55 个百分点，相对变化 +12.43%；差值的单个比较 95% CI 为 [1.05, 2.05] 个百分点，检验统计量 z = 6.081，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "cvr:vs:5"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_total_gmv_overview",
+      "title": "总GMV总览",
+      "text": "对照组的总GMV为 ¥12.49（—/35316）。5 个实验组中，最高的是“首页 Banner”，为 ¥13.75（—/35316）。",
+      "evidence_refs": [
+        "total_gmv:control",
+        "total_gmv:vs:1",
+        "total_gmv:vs:2",
+        "total_gmv:vs:3",
+        "total_gmv:vs:4",
+        "total_gmv:vs:5"
+      ],
+      "tone": "neutral"
+    },
+    {
+      "id": "claim_total_gmv_1",
+      "title": "首页 Banner",
+      "text": "首页 Banner的总GMV为 ¥13.75（—/35316），较对照组提高 ¥1.26，相对变化 +10.10%；差值的单个比较 95% CI 为 [¥0.70, ¥1.82]，检验统计量 t(df=70,584.7) = 4.430，原始 p = <0.0001，Holm 校正后 p = <0.0001。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "total_gmv:vs:1"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_total_gmv_2",
+      "title": "Push 通知",
+      "text": "Push 通知的总GMV为 ¥13.56（—/35316），较对照组提高 ¥1.07，相对变化 +8.55%；差值的单个比较 95% CI 为 [¥0.51, ¥1.63]，检验统计量 t(df=70,585.7) = 3.752，原始 p = 0.0002，Holm 校正后 p = 0.0007。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "total_gmv:vs:2"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_total_gmv_3",
+      "title": "搜索结果",
+      "text": "搜索结果的总GMV为 ¥13.43（—/35316），较对照组提高 ¥0.94，相对变化 +7.50%；差值的单个比较 95% CI 为 [¥0.38, ¥1.49]，检验统计量 t(df=70,619.1) = 3.310，原始 p = 0.0009，Holm 校正后 p = 0.0019。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "total_gmv:vs:3"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_total_gmv_4",
+      "title": "好友分享",
+      "text": "好友分享的总GMV为 ¥13.28（—/35316），较对照组提高 ¥0.79，相对变化 +6.29%；差值的单个比较 95% CI 为 [¥0.23, ¥1.34]，检验统计量 t(df=70,625.4) = 2.786，原始 p = 0.0053，Holm 校正后 p = 0.0053。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "total_gmv:vs:4"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "claim_total_gmv_5",
+      "title": "积分商城",
+      "text": "积分商城的总GMV为 ¥13.55（—/35316），较对照组提高 ¥1.06，相对变化 +8.49%；差值的单个比较 95% CI 为 [¥0.50, ¥1.62]，检验统计量 t(df=70,604.0) = 3.735，原始 p = 0.0002，Holm 校正后 p = 0.0007。方向有利，且通过 Holm 校正后的显著性门槛。",
+      "evidence_refs": [
+        "total_gmv:vs:5"
+      ],
+      "tone": "good"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec_advance_1",
+      "condition": "若考虑推进“首页 Banner”",
+      "action": "先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。",
+      "reason": "下单转化率差值为 +1.82 个百分点，95% CI 为 [1.32, 2.32] 个百分点，Holm 校正后 p = <0.0001。",
+      "evidence_refs": [
+        "cvr:vs:1",
+        "plan:guardrails",
+        "plan:decision"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "rec_advance_2",
+      "condition": "若考虑推进“Push 通知”",
+      "action": "先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。",
+      "reason": "下单转化率差值为 +1.45 个百分点，95% CI 为 [0.95, 1.95] 个百分点，Holm 校正后 p = <0.0001。",
+      "evidence_refs": [
+        "cvr:vs:2",
+        "plan:guardrails",
+        "plan:decision"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "rec_advance_3",
+      "condition": "若考虑推进“搜索结果”",
+      "action": "先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。",
+      "reason": "下单转化率差值为 +1.48 个百分点，95% CI 为 [0.98, 1.98] 个百分点，Holm 校正后 p = <0.0001。",
+      "evidence_refs": [
+        "cvr:vs:3",
+        "plan:guardrails",
+        "plan:decision"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "rec_advance_4",
+      "condition": "若考虑推进“好友分享”",
+      "action": "先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。",
+      "reason": "下单转化率差值为 +1.37 个百分点，95% CI 为 [0.87, 1.87] 个百分点，Holm 校正后 p = <0.0001。",
+      "evidence_refs": [
+        "cvr:vs:4",
+        "plan:guardrails",
+        "plan:decision"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "rec_advance_5",
+      "condition": "若考虑推进“积分商城”",
+      "action": "先补齐护栏指标和最小业务提升门槛，再采用分阶段扩量或延长观察周期验证。",
+      "reason": "下单转化率差值为 +1.55 个百分点，95% CI 为 [1.05, 2.05] 个百分点，Holm 校正后 p = <0.0001。",
+      "evidence_refs": [
+        "cvr:vs:5",
+        "plan:guardrails",
+        "plan:decision"
+      ],
+      "tone": "good"
+    },
+    {
+      "id": "rec_threshold",
+      "condition": "把统计提升解释为业务收益前",
+      "action": "补充可接受的最小业务提升幅度、实施成本与风险标准。",
+      "reason": "本次计划未约定业务门槛，因此报告只能判断统计证据，不能替代投入产出或上线决策。",
+      "evidence_refs": [
+        "plan:decision"
+      ],
+      "tone": "neutral"
+    }
+  ],
+  "limitations": [
+    "观察窗口为文件覆盖的完整周期，不能自动外推到更长周期的留存、复购或新奇效应。",
+    "期末 SRM 只验证累计分配人数；用户汇总输入无法直接验证曝光日志、页面埋点或用户全程分组一致性。",
+    "各比较的 95% 置信区间为单个比较区间；显著性判断使用每个指标内的 Holm 校正 p 值。",
+    "统计显著不等于业务显著；报告不包含成本、实施风险或未测量的长期影响。"
+  ],
+  "methodology": {
+    "confidence_level": 0.95,
+    "alpha": 0.05,
+    "binary_effect": "实验组比例 - 对照组比例",
+    "binary_ci": "Newcombe-Wilson 95% 区间（单个比较）",
+    "binary_p_value": "合并比例的双侧 z 检验",
+    "continuous_effect": "实验组均值 - 对照组均值",
+    "continuous_ci": "Welch 均值差 95% 区间",
+    "continuous_p_value": "Welch 双侧 t 检验",
+    "multiplicity": "每个指标内，对所有实验组相对对照组的 p 值做 Holm 校正",
+    "significance_rule": "Holm 校正后 p < 0.05"
+  }
+}

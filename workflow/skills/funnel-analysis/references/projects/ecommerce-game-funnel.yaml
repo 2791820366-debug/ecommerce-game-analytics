@@ -1,0 +1,44 @@
+schema_version: '1.0'
+name: ecommerce-game-funnel
+description: 电商互动游戏砸蛋活动的漏斗事件明细数据约定
+source:
+  kind: event_detail
+  time_column: timestamp
+  event_column: behavior_type
+  timezone: Asia/Shanghai
+  stream_coverage: funnel_only
+  sheet: null
+entities:
+  user:
+    column: user_id
+    label: 用户
+events:
+  impression:
+    label: 活动曝光
+    value: impression
+    where: {}
+  activity_enter:
+    label: 进入活动页
+    value: activity_enter
+    where: {}
+  egg_click:
+    label: 点击砸蛋
+    value: egg_click
+    where: {}
+  lottery_open:
+    label: 开奖
+    value: lottery_open
+    where: {}
+  order_place:
+    label: 下单
+    value: order_place
+    where: {}
+  pay_success:
+    label: 支付成功
+    value: pay_success
+    where: {}
+dimensions:
+  channel:
+    label: 渠道
+    column: channel
+    max_groups: 12

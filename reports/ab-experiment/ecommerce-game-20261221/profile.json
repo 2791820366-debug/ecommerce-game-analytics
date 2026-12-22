@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "input": {
+    "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\data\\ab_experiment_users.xlsx",
+    "rows": 211896,
+    "columns_count": 6
+  },
+  "columns": [
+    {
+      "name": "user_id",
+      "pandas_dtype": "object",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 211896,
+      "samples": [
+        "U0000001",
+        "U0000002",
+        "U0000003",
+        "U0000004",
+        "U0000005"
+      ]
+    },
+    {
+      "name": "group_id",
+      "pandas_dtype": "int64",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 6,
+      "samples": [
+        0,
+        3,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "name": "timestamp",
+      "pandas_dtype": "datetime64[ns]",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 194409,
+      "samples": [
+        "2026-11-09 17:02:08",
+        "2026-11-09 12:21:34",
+        "2026-11-11 20:43:25",
+        "2026-11-06 23:46:39",
+        "2026-11-03 06:43:50"
+      ]
+    },
+    {
+      "name": "channel",
+      "pandas_dtype": "object",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 6,
+      "samples": [
+        "无广告",
+        "搜索结果",
+        "积分商城",
+        "好友分享",
+        "Push 通知"
+      ]
+    },
+    {
+      "name": "is_converted",
+      "pandas_dtype": "int64",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 2,
+      "samples": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "payment_amount",
+      "pandas_dtype": "float64",
+      "non_missing": 211896,
+      "missing": 0,
+      "unique": 14029,
+      "samples": [
+        0.0,
+        91.36,
+        139.32,
+        67.04,
+        69.75
+      ]
+    }
+  ],
+  "candidate_roles": {
+    "unit_columns": [
+      "user_id"
+    ],
+    "low_cardinality_columns": [
+      "group_id",
+      "channel",
+      "is_converted"
+    ],
+    "numeric_columns": [
+      "group_id",
+      "is_converted",
+      "payment_amount"
+    ]
+  },
+  "issues": [],
+  "ready_for_plan": true,
+  "project": "ecommerce-game-ad-ab",
+  "source_kind": "unit_summary",
+  "arms": [
+    {
+      "id": "0",
+      "label": "无广告",
+      "role": "control",
+      "event_rows": 35316,
+      "unique_units": 35316
+    },
+    {
+      "id": "1",
+      "label": "首页 Banner",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316
+    },
+    {
+      "id": "2",
+      "label": "Push 通知",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316
+    },
+    {
+      "id": "3",
+      "label": "搜索结果",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316
+    },
+    {
+      "id": "4",
+      "label": "好友分享",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316
+    },
+    {
+      "id": "5",
+      "label": "积分商城",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316
+    }
+  ],
+  "time": {
+    "column": "timestamp",
+    "min": "2026-11-01 00:00:00",
+    "max": "2026-11-14 23:59:55",
+    "invalid_rows": 0
+  },
+  "metrics": [
+    {
+      "id": "cvr",
+      "display_name": "下单转化率",
+      "type": "unit_field"
+    },
+    {
+      "id": "total_gmv",
+      "display_name": "总GMV",
+      "type": "unit_field"
+    }
+  ]
+}

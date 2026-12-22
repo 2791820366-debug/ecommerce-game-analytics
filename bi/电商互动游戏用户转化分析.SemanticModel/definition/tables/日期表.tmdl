@@ -1,0 +1,48 @@
+table 日期表
+	lineageTag: 14f7d346-9d38-4d65-a86a-1a428e5b2f8a
+
+	column Date
+		formatString: General Date
+		lineageTag: c47e4a8b-739b-4302-a119-c0663cfaef35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: d479500d-11a5-45ed-a000-9a6c810d20eb
+			defaultHierarchy: LocalDateTable_f9302c03-691b-4310-b149-ec75bf307382.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+	column 日期
+		formatString: Long Date
+		lineageTag: 7b8f7df3-aff6-4fba-b67d-6372b7d5d8d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [日期]
+
+		variation Variation
+			isDefault
+			relationship: 199a5537-436f-4a80-a28c-92e261aa8b4d
+			defaultHierarchy: LocalDateTable_54a48113-9acb-490e-8fb2-f847b3550fb7.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 日期表 = calculated
+		mode: import
+		source = ```
+				
+				var start_date=min('exercises raw_funnel_events'[event_time_raw])
+				var end_date=max('exercises raw_funnel_events'[event_time_raw])
+				RETURN 
+				ADDCOLUMNS(
+				    CALENDAR(start_date, end_date),
+				    "日期", [Date]
+				)
+				```
+
+	annotation PBI_Id = 8b4d2ca341964b9d987e01a1d7241291
+

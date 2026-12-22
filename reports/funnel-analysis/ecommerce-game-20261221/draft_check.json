@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "ok": true,
+  "errors": [],
+  "draft_sha256": "9d4ff669d9a6a03e8db7d67b8d23d4cb2558b366cefe1e9ca7f5206c2c1d12c9",
+  "input_sha256": "6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164",
+  "project_name": "ecommerce-game-funnel",
+  "project_mode": "reuse",
+  "project_exists": true,
+  "summary_path": "D:\\Agent_Projects\\ecommerce-game-analytics\\reports\\funnel-analysis\\ecommerce-game-20261221\\draft_summary.md"
+}

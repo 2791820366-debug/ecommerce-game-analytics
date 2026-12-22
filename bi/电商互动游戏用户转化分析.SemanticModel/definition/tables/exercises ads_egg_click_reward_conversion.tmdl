@@ -1,0 +1,73 @@
+table 'exercises ads_egg_click_reward_conversion'
+	lineageTag: 3fe4d7a1-4079-4efc-9ac5-ce50a4258e78
+
+	column base_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7cd96549-584d-45d2-8413-71cb971f33a8
+		summarizeBy: none
+		sourceColumn: base_date
+
+		variation Variation
+			isDefault
+			relationship: d5e2f9e0-02cf-4c71-8765-4c4f0c23b27a
+			defaultHierarchy: LocalDateTable_a2824d83-2537-4cc7-b74e-f67fc632c1dd.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reward_type
+		dataType: string
+		lineageTag: ade0e2a8-a6b7-48b4-a50a-7a826e4078b9
+		summarizeBy: none
+		sourceColumn: reward_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_activity_uv
+		dataType: int64
+		formatString: 0
+		lineageTag: 95071997-2488-4b54-8a84-17ace4c1ff02
+		summarizeBy: sum
+		sourceColumn: base_activity_uv
+
+		annotation SummarizationSetBy = Automatic
+
+	column converted_uv
+		dataType: int64
+		formatString: 0
+		lineageTag: a3aef8b5-4a80-43e5-8b2c-e40ac03a281b
+		summarizeBy: sum
+		sourceColumn: converted_uv
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversion_rate
+		dataType: double
+		lineageTag: cd0aed1f-a205-4303-89b7-41f9f06b8ec5
+		summarizeBy: sum
+		sourceColumn: conversion_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column egg_click_bucket
+		dataType: string
+		lineageTag: 5a2661aa-8fa4-4727-ae97-fd895160fc41
+		summarizeBy: none
+		sourceColumn: egg_click_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'exercises ads_egg_click_reward_conversion' = m
+		mode: import
+		source =
+				let
+				    源 = MySQL.Database("localhost", "exercises", [ReturnSingleDatabase=true]),
+				    exercises_ads_egg_click_reward_conversion = 源{[Schema="exercises",Item="ads_egg_click_reward_conversion"]}[Data],
+				    过滤无激励 = Table.SelectRows(exercises_ads_egg_click_reward_conversion, each [reward_type] <> "无激励")
+				in
+				    过滤无激励
+

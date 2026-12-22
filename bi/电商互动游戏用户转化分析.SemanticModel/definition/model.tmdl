@@ -1,0 +1,31 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["exercises ads_retention_7d","exercises dws_user_daily_funnel","exercises raw_funnel_events","exercises ads_egg_click_reward_conversion"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_52c0e975-edaf-4c74-b198-d482b906c010
+ref table 'exercises ads_retention_7d'
+ref table 日期表
+ref table 激励类型表
+ref table 'exercises dws_user_daily_funnel'
+ref table 砸蛋分组表
+ref table 'exercises raw_funnel_events'
+ref table LocalDateTable_f9302c03-691b-4310-b149-ec75bf307382
+ref table LocalDateTable_54a48113-9acb-490e-8fb2-f847b3550fb7
+ref table LocalDateTable_194e64bb-0bc0-4c4b-8f44-89b101439d6a
+ref table 'exercises ads_egg_click_reward_conversion'
+ref table LocalDateTable_a2824d83-2537-4cc7-b74e-f67fc632c1dd
+ref table 轴日期表
+ref table DAX
+
+ref cultureInfo zh-CN
+

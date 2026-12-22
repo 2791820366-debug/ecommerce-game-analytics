@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "ok": true,
+  "errors": [],
+  "checks": {
+    "confirmation_hashes": "passed",
+    "evidence_invariants": "passed",
+    "claim_replay": "passed",
+    "offline_html": "passed",
+    "entity_id_scan": "passed"
+  },
+  "validated_at": "2026-12-22T05:24:57+00:00"
+}

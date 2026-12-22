@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "input_sha256": "6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164",
+  "decision": "reuse",
+  "compatible_projects": [
+    {
+      "name": "ecommerce-game-funnel",
+      "path": "references\\projects\\ecommerce-game-funnel.yaml",
+      "sha256": "df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce",
+      "compatible": true,
+      "issues": [],
+      "description": "电商互动游戏砸蛋活动的漏斗事件明细数据约定"
+    }
+  ],
+  "inspected_projects": [
+    {
+      "name": "ecommerce-game-funnel",
+      "path": "references\\projects\\ecommerce-game-funnel.yaml",
+      "sha256": "df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce",
+      "compatible": true,
+      "issues": [],
+      "description": "电商互动游戏砸蛋活动的漏斗事件明细数据约定"
+    }
+  ],
+  "rule": "仅当恰好一个已有约定结构兼容时才复用；零个按新项目处理；多个必须由用户确认。"
+}

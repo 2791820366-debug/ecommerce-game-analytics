@@ -1,0 +1,968 @@
+{
+  "schema_version": "1.0",
+  "input_sha256": "6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164",
+  "plan_sha256": "60391eedc00168f711c4da03e3118d486d8def66705e70313ca44f59aed76044",
+  "project": {
+    "name": "ecommerce-game-funnel",
+    "sha256": "df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce"
+  },
+  "entity": "user",
+  "entity_column": "user_id",
+  "summary": {
+    "title": "电商互动游戏砸蛋活动漏斗分析",
+    "question": "用户从活动曝光到支付成功在哪些阶段流失最多，最弱的相邻条件转化环节是什么，并且不同渠道的漏斗表现如何？",
+    "entity": "user",
+    "entity_label": "用户",
+    "entry_count": 39883,
+    "final_reached_n": 3726,
+    "overall_rate": 0.09342326304440489,
+    "overall_ci_low": 0.09060611960039772,
+    "overall_ci_high": 0.09631872042530673,
+    "conversion_window_days": 7.0,
+    "analysis_window": {
+      "start": "2026-11-01T00:00:00+08:00",
+      "entry_end": "2026-11-22T00:00:00+08:00",
+      "observation_end": "2026-11-22T00:00:00+08:00"
+    }
+  },
+  "items": [
+    {
+      "evidence_id": "FUNNEL.STAGE.01",
+      "kind": "stage",
+      "order": 1,
+      "step_id": "impression",
+      "label": "活动曝光",
+      "event_id": "impression",
+      "reached_n": 39883,
+      "overall_rate": 1.0,
+      "overall_ci_low": 1.0,
+      "overall_ci_high": 1.0,
+      "step_conversion": null,
+      "step_ci_low": null,
+      "step_ci_high": null
+    },
+    {
+      "evidence_id": "FUNNEL.STAGE.02",
+      "kind": "stage",
+      "order": 2,
+      "step_id": "activity_enter",
+      "label": "进入活动页",
+      "event_id": "activity_enter",
+      "reached_n": 32295,
+      "overall_rate": 0.80974349973673,
+      "overall_ci_low": 0.8058616376336164,
+      "overall_ci_high": 0.8135656997129016,
+      "step_conversion": 0.80974349973673,
+      "step_ci_low": 0.8058616376336164,
+      "step_ci_high": 0.8135656997129016
+    },
+    {
+      "evidence_id": "FUNNEL.STAGE.03",
+      "kind": "stage",
+      "order": 3,
+      "step_id": "egg_click",
+      "label": "点击砸蛋",
+      "event_id": "egg_click",
+      "reached_n": 21011,
+      "overall_rate": 0.5268159366145977,
+      "overall_ci_low": 0.5219135598524202,
+      "overall_ci_high": 0.5317131481487213,
+      "step_conversion": 0.6505960675027094,
+      "step_ci_low": 0.6453784741084809,
+      "step_ci_high": 0.6557778386466191
+    },
+    {
+      "evidence_id": "FUNNEL.STAGE.04",
+      "kind": "stage",
+      "order": 4,
+      "step_id": "lottery_open",
+      "label": "开奖",
+      "event_id": "lottery_open",
+      "reached_n": 16731,
+      "overall_rate": 0.41950204347717074,
+      "overall_ci_low": 0.4146669439812885,
+      "overall_ci_high": 0.42435264831636027,
+      "step_conversion": 0.7962971776688401,
+      "step_ci_low": 0.7907974543255687,
+      "step_ci_high": 0.8016885762922765
+    },
+    {
+      "evidence_id": "FUNNEL.STAGE.05",
+      "kind": "stage",
+      "order": 5,
+      "step_id": "order_place",
+      "label": "下单",
+      "event_id": "order_place",
+      "reached_n": 4508,
+      "overall_rate": 0.11303061454755159,
+      "overall_ci_low": 0.10996034219286782,
+      "overall_ci_high": 0.11617542411324111,
+      "step_conversion": 0.26943996174765406,
+      "step_ci_low": 0.26277071307568983,
+      "step_ci_high": 0.2762150598708752
+    },
+    {
+      "evidence_id": "FUNNEL.STAGE.06",
+      "kind": "stage",
+      "order": 6,
+      "step_id": "pay_success",
+      "label": "支付成功",
+      "event_id": "pay_success",
+      "reached_n": 3726,
+      "overall_rate": 0.09342326304440489,
+      "overall_ci_low": 0.09060611960039772,
+      "overall_ci_high": 0.09631872042530673,
+      "step_conversion": 0.826530612244898,
+      "step_ci_low": 0.8152003786921519,
+      "step_ci_high": 0.8373048183254542
+    },
+    {
+      "evidence_id": "FUNNEL.TRANS.01.02",
+      "kind": "transition",
+      "from_order": 1,
+      "to_order": 2,
+      "from_step_id": "impression",
+      "to_step_id": "activity_enter",
+      "from_label": "活动曝光",
+      "to_label": "进入活动页",
+      "label": "活动曝光 → 进入活动页",
+      "previous_n": 39883,
+      "reached_n": 32295,
+      "conversion_rate": 0.80974349973673,
+      "conversion_ci_low": 0.8058616376336164,
+      "conversion_ci_high": 0.8135656997129016,
+      "dropoff_n": 7588,
+      "dropoff_rate": 0.19025650026327007,
+      "loss_share_of_entry": 0.19025650026327007
+    },
+    {
+      "evidence_id": "FUNNEL.TRANS.02.03",
+      "kind": "transition",
+      "from_order": 2,
+      "to_order": 3,
+      "from_step_id": "activity_enter",
+      "to_step_id": "egg_click",
+      "from_label": "进入活动页",
+      "to_label": "点击砸蛋",
+      "label": "进入活动页 → 点击砸蛋",
+      "previous_n": 32295,
+      "reached_n": 21011,
+      "conversion_rate": 0.6505960675027094,
+      "conversion_ci_low": 0.6453784741084809,
+      "conversion_ci_high": 0.6557778386466191,
+      "dropoff_n": 11284,
+      "dropoff_rate": 0.3494039324972906,
+      "loss_share_of_entry": 0.28292756312213224
+    },
+    {
+      "evidence_id": "FUNNEL.TRANS.03.04",
+      "kind": "transition",
+      "from_order": 3,
+      "to_order": 4,
+      "from_step_id": "egg_click",
+      "to_step_id": "lottery_open",
+      "from_label": "点击砸蛋",
+      "to_label": "开奖",
+      "label": "点击砸蛋 → 开奖",
+      "previous_n": 21011,
+      "reached_n": 16731,
+      "conversion_rate": 0.7962971776688401,
+      "conversion_ci_low": 0.7907974543255687,
+      "conversion_ci_high": 0.8016885762922765,
+      "dropoff_n": 4280,
+      "dropoff_rate": 0.20370282233115986,
+      "loss_share_of_entry": 0.10731389313742698
+    },
+    {
+      "evidence_id": "FUNNEL.TRANS.04.05",
+      "kind": "transition",
+      "from_order": 4,
+      "to_order": 5,
+      "from_step_id": "lottery_open",
+      "to_step_id": "order_place",
+      "from_label": "开奖",
+      "to_label": "下单",
+      "label": "开奖 → 下单",
+      "previous_n": 16731,
+      "reached_n": 4508,
+      "conversion_rate": 0.26943996174765406,
+      "conversion_ci_low": 0.26277071307568983,
+      "conversion_ci_high": 0.2762150598708752,
+      "dropoff_n": 12223,
+      "dropoff_rate": 0.730560038252346,
+      "loss_share_of_entry": 0.30647142892961915
+    },
+    {
+      "evidence_id": "FUNNEL.TRANS.05.06",
+      "kind": "transition",
+      "from_order": 5,
+      "to_order": 6,
+      "from_step_id": "order_place",
+      "to_step_id": "pay_success",
+      "from_label": "下单",
+      "to_label": "支付成功",
+      "label": "下单 → 支付成功",
+      "previous_n": 4508,
+      "reached_n": 3726,
+      "conversion_rate": 0.826530612244898,
+      "conversion_ci_low": 0.8152003786921519,
+      "conversion_ci_high": 0.8373048183254542,
+      "dropoff_n": 782,
+      "dropoff_rate": 0.17346938775510204,
+      "loss_share_of_entry": 0.019607351503146703
+    },
+    {
+      "evidence_id": "FUNNEL.QUALITY.COHORT",
+      "kind": "quality",
+      "label": "数据与队列边界",
+      "timezone": "Asia/Shanghai",
+      "stream_coverage": "funnel_only",
+      "raw_rows": 275289,
+      "raw_entities": 60000,
+      "scoped_rows": 275289,
+      "scoped_entities": 60000,
+      "excluded_rows_before_start": 0,
+      "excluded_rows_after_observation_end": 0,
+      "entry_candidates": 60000,
+      "eligible_entries": 39883,
+      "excluded_immature_entries": 20117,
+      "excluded_without_step_one": 0,
+      "dimension_quality": [
+        {
+          "dimension": "channel",
+          "group_count": 5,
+          "unknown_entities": 0,
+          "conflict_entities": 0,
+          "max_groups": 12
+        }
+      ],
+      "cohort_rule": "first_eligible_entry; complete_observation_only",
+      "sequence_rule": "strict_forward_time_order_inside_window"
+    },
+    {
+      "evidence_id": "FUNNEL.LAG.CONVERSION",
+      "kind": "lag",
+      "label": "完整转化耗时",
+      "availability": "available",
+      "reason": "耗时仅针对完成全部步骤的实体。",
+      "conversion_window_days": 7.0,
+      "converted_n": 3726,
+      "p25_hours": 0.26944444444444443,
+      "p50_hours": 0.5034722222222223,
+      "p75_hours": 8.29138888888889,
+      "p90_hours": 17.066805555555554,
+      "curve": [
+        {
+          "hours": 0.08777777777777777,
+          "share": 0.00026838432635534085
+        },
+        {
+          "hours": 0.14194444444444446,
+          "share": 0.021202361782071927
+        },
+        {
+          "hours": 0.1597222222222222,
+          "share": 0.04186795491143317
+        },
+        {
+          "hours": 0.17444444444444446,
+          "share": 0.06280193236714976
+        },
+        {
+          "hours": 0.185,
+          "share": 0.083467525496511
+        },
+        {
+          "hours": 0.19666666666666666,
+          "share": 0.1044015029522276
+        },
+        {
+          "hours": 0.2086111111111111,
+          "share": 0.12533548040794418
+        },
+        {
+          "hours": 0.21861111111111112,
+          "share": 0.14600107353730543
+        },
+        {
+          "hours": 0.22805555555555557,
+          "share": 0.166935050993022
+        },
+        {
+          "hours": 0.2388888888888889,
+          "share": 0.18760064412238325
+        },
+        {
+          "hours": 0.25055555555555553,
+          "share": 0.20853462157809985
+        },
+        {
+          "hours": 0.25916666666666666,
+          "share": 0.22946859903381642
+        },
+        {
+          "hours": 0.26944444444444443,
+          "share": 0.25013419216317767
+        },
+        {
+          "hours": 0.28,
+          "share": 0.27106816961889424
+        },
+        {
+          "hours": 0.29138888888888886,
+          "share": 0.2917337627482555
+        },
+        {
+          "hours": 0.3030555555555556,
+          "share": 0.3126677402039721
+        },
+        {
+          "hours": 0.3136111111111111,
+          "share": 0.33360171765968866
+        },
+        {
+          "hours": 0.3233333333333333,
+          "share": 0.35426731078904994
+        },
+        {
+          "hours": 0.33805555555555555,
+          "share": 0.3752012882447665
+        },
+        {
+          "hours": 0.35444444444444445,
+          "share": 0.39586688137412773
+        },
+        {
+          "hours": 0.37222222222222223,
+          "share": 0.41680085882984436
+        },
+        {
+          "hours": 0.3938888888888889,
+          "share": 0.4377348362855609
+        },
+        {
+          "hours": 0.41833333333333333,
+          "share": 0.45840042941492215
+        },
+        {
+          "hours": 0.4527777777777778,
+          "share": 0.4793344068706388
+        },
+        {
+          "hours": 0.5030555555555556,
+          "share": 0.5
+        },
+        {
+          "hours": 0.59,
+          "share": 0.5209339774557166
+        },
+        {
+          "hours": 0.7722222222222223,
+          "share": 0.5418679549114331
+        },
+        {
+          "hours": 2.1705555555555556,
+          "share": 0.5625335480407944
+        },
+        {
+          "hours": 2.9691666666666667,
+          "share": 0.583467525496511
+        },
+        {
+          "hours": 3.515833333333333,
+          "share": 0.6044015029522276
+        },
+        {
+          "hours": 4.056666666666667,
+          "share": 0.6250670960815888
+        },
+        {
+          "hours": 4.697777777777778,
+          "share": 0.6460010735373054
+        },
+        {
+          "hours": 5.326388888888889,
+          "share": 0.6666666666666666
+        },
+        {
+          "hours": 6.055833333333333,
+          "share": 0.6876006441223832
+        },
+        {
+          "hours": 6.748611111111111,
+          "share": 0.7085346215780999
+        },
+        {
+          "hours": 7.546388888888889,
+          "share": 0.7292002147074611
+        },
+        {
+          "hours": 8.293055555555556,
+          "share": 0.7501341921631777
+        },
+        {
+          "hours": 9.120833333333334,
+          "share": 0.7707997852925389
+        },
+        {
+          "hours": 10.295,
+          "share": 0.7917337627482555
+        },
+        {
+          "hours": 11.341111111111111,
+          "share": 0.812667740203972
+        },
+        {
+          "hours": 12.321388888888889,
+          "share": 0.8333333333333334
+        },
+        {
+          "hours": 13.768333333333333,
+          "share": 0.8542673107890499
+        },
+        {
+          "hours": 15.197222222222223,
+          "share": 0.8749329039184112
+        },
+        {
+          "hours": 16.65,
+          "share": 0.8958668813741277
+        },
+        {
+          "hours": 18.8325,
+          "share": 0.9168008588298443
+        },
+        {
+          "hours": 21.933888888888887,
+          "share": 0.9374664519592056
+        },
+        {
+          "hours": 25.889722222222222,
+          "share": 0.9584004294149222
+        },
+        {
+          "hours": 34.33,
+          "share": 0.9790660225442834
+        },
+        {
+          "hours": 91.56833333333333,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "evidence_id": "FUNNEL.TREND.OVERALL",
+      "kind": "trend",
+      "label": "入组队列趋势",
+      "availability": "available",
+      "reason": "按完整观察的入组时间形成队列；最近未成熟实体未进入主分母。",
+      "granularity": "day",
+      "cohorts": [
+        {
+          "cohort_start": "2026-11-01T00:00:00+08:00",
+          "label": "2026-11-01",
+          "entry_n": 2776,
+          "final_converted_n": 256,
+          "final_rate": 0.09221902017291066,
+          "final_ci_low": 0.08201207583200489,
+          "final_ci_high": 0.10355298838555378
+        },
+        {
+          "cohort_start": "2026-11-02T00:00:00+08:00",
+          "label": "2026-11-02",
+          "entry_n": 2819,
+          "final_converted_n": 261,
+          "final_rate": 0.09258602341255764,
+          "final_ci_low": 0.08243356202837683,
+          "final_ci_high": 0.10384734197973432
+        },
+        {
+          "cohort_start": "2026-11-03T00:00:00+08:00",
+          "label": "2026-11-03",
+          "entry_n": 2928,
+          "final_converted_n": 270,
+          "final_rate": 0.09221311475409837,
+          "final_ci_low": 0.08226091820432783,
+          "final_ci_high": 0.10323392060576571
+        },
+        {
+          "cohort_start": "2026-11-04T00:00:00+08:00",
+          "label": "2026-11-04",
+          "entry_n": 2899,
+          "final_converted_n": 261,
+          "final_rate": 0.09003104518799586,
+          "final_ci_low": 0.08014716997418449,
+          "final_ci_high": 0.10099998059542396
+        },
+        {
+          "cohort_start": "2026-11-05T00:00:00+08:00",
+          "label": "2026-11-05",
+          "entry_n": 2920,
+          "final_converted_n": 299,
+          "final_rate": 0.1023972602739726,
+          "final_ci_low": 0.09191825581543675,
+          "final_ci_high": 0.11392103721635491
+        },
+        {
+          "cohort_start": "2026-11-06T00:00:00+08:00",
+          "label": "2026-11-06",
+          "entry_n": 2803,
+          "final_converted_n": 289,
+          "final_rate": 0.10310381733856583,
+          "final_ci_low": 0.09238403261810971,
+          "final_ci_high": 0.11490999070202365
+        },
+        {
+          "cohort_start": "2026-11-07T00:00:00+08:00",
+          "label": "2026-11-07",
+          "entry_n": 2812,
+          "final_converted_n": 256,
+          "final_rate": 0.09103840682788052,
+          "final_ci_low": 0.08095668344176847,
+          "final_ci_high": 0.10223596655804164
+        },
+        {
+          "cohort_start": "2026-11-08T00:00:00+08:00",
+          "label": "2026-11-08",
+          "entry_n": 2848,
+          "final_converted_n": 271,
+          "final_rate": 0.09515449438202248,
+          "final_ci_low": 0.08491673207925138,
+          "final_ci_high": 0.10648291853330855
+        },
+        {
+          "cohort_start": "2026-11-09T00:00:00+08:00",
+          "label": "2026-11-09",
+          "entry_n": 2885,
+          "final_converted_n": 295,
+          "final_rate": 0.1022530329289428,
+          "final_ci_low": 0.09172083854965701,
+          "final_ci_high": 0.11384304139518317
+        },
+        {
+          "cohort_start": "2026-11-10T00:00:00+08:00",
+          "label": "2026-11-10",
+          "entry_n": 2785,
+          "final_converted_n": 239,
+          "final_rate": 0.08581687612208258,
+          "final_ci_low": 0.07597639429256087,
+          "final_ci_high": 0.09679838187719977
+        },
+        {
+          "cohort_start": "2026-11-11T00:00:00+08:00",
+          "label": "2026-11-11",
+          "entry_n": 2776,
+          "final_converted_n": 252,
+          "final_rate": 0.09077809798270893,
+          "final_ci_low": 0.08064882886968534,
+          "final_ci_high": 0.10203837338397777
+        },
+        {
+          "cohort_start": "2026-11-12T00:00:00+08:00",
+          "label": "2026-11-12",
+          "entry_n": 2931,
+          "final_converted_n": 264,
+          "final_rate": 0.09007164790174002,
+          "final_ci_low": 0.08023685686252144,
+          "final_ci_high": 0.10097956190594035
+        },
+        {
+          "cohort_start": "2026-11-13T00:00:00+08:00",
+          "label": "2026-11-13",
+          "entry_n": 2847,
+          "final_converted_n": 257,
+          "final_rate": 0.09027046013347383,
+          "final_ci_low": 0.08028869559869298,
+          "final_ci_high": 0.10135643139300904
+        },
+        {
+          "cohort_start": "2026-11-14T00:00:00+08:00",
+          "label": "2026-11-14",
+          "entry_n": 2854,
+          "final_converted_n": 256,
+          "final_rate": 0.08969866853538892,
+          "final_ci_low": 0.07975921991763477,
+          "final_ci_high": 0.10074115641659312
+        }
+      ]
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.SUMMARY",
+      "kind": "segment_summary",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "min_group_denominator": 30,
+      "group_count": 5,
+      "adequate_group_count": 5,
+      "availability": "available",
+      "reason": "仅在入组人数达到最小样本量的组之间展示描述性差异。",
+      "quality": {
+        "dimension": "channel",
+        "group_count": 5,
+        "unknown_entities": 0,
+        "conflict_entities": 0,
+        "max_groups": 12
+      },
+      "group_evidence_ids": [
+        "FUNNEL.SEGMENT.CHANNEL.G01",
+        "FUNNEL.SEGMENT.CHANNEL.G02",
+        "FUNNEL.SEGMENT.CHANNEL.G03",
+        "FUNNEL.SEGMENT.CHANNEL.G04",
+        "FUNNEL.SEGMENT.CHANNEL.G05"
+      ]
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.G01",
+      "kind": "segment_group",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "group_key": "value:Push 通知",
+      "group_label": "Push 通知",
+      "entry_n": 7945,
+      "adequate_sample": true,
+      "stages": [
+        {
+          "order": 1,
+          "step_id": "impression",
+          "label": "活动曝光",
+          "reached_n": 7945,
+          "overall_rate": 1.0,
+          "overall_ci_low": 1.0,
+          "overall_ci_high": 1.0
+        },
+        {
+          "order": 2,
+          "step_id": "activity_enter",
+          "label": "进入活动页",
+          "reached_n": 5739,
+          "overall_rate": 0.7223410950283197,
+          "overall_ci_low": 0.7123878891162416,
+          "overall_ci_high": 0.7320793981359766
+        },
+        {
+          "order": 3,
+          "step_id": "egg_click",
+          "label": "点击砸蛋",
+          "reached_n": 3243,
+          "overall_rate": 0.40818124606670864,
+          "overall_ci_low": 0.3974207203366204,
+          "overall_ci_high": 0.4190305188083026
+        },
+        {
+          "order": 4,
+          "step_id": "lottery_open",
+          "label": "开奖",
+          "reached_n": 2434,
+          "overall_rate": 0.3063561988672121,
+          "overall_ci_low": 0.29631542272232814,
+          "overall_ci_high": 0.316584140573716
+        },
+        {
+          "order": 5,
+          "step_id": "order_place",
+          "label": "下单",
+          "reached_n": 587,
+          "overall_rate": 0.07388294524858402,
+          "overall_ci_low": 0.06833474805865605,
+          "overall_ci_high": 0.07984300399773495
+        },
+        {
+          "order": 6,
+          "step_id": "pay_success",
+          "label": "支付成功",
+          "reached_n": 475,
+          "overall_rate": 0.059786028949024544,
+          "overall_ci_low": 0.054782372706562284,
+          "overall_ci_high": 0.0652151720629629
+        }
+      ],
+      "final_rate": 0.059786028949024544,
+      "final_ci_low": 0.054782372706562284,
+      "final_ci_high": 0.0652151720629629
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.G02",
+      "kind": "segment_group",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "group_key": "value:好友分享",
+      "group_label": "好友分享",
+      "entry_n": 7985,
+      "adequate_sample": true,
+      "stages": [
+        {
+          "order": 1,
+          "step_id": "impression",
+          "label": "活动曝光",
+          "reached_n": 7985,
+          "overall_rate": 1.0,
+          "overall_ci_low": 1.0,
+          "overall_ci_high": 1.0
+        },
+        {
+          "order": 2,
+          "step_id": "activity_enter",
+          "label": "进入活动页",
+          "reached_n": 6196,
+          "overall_rate": 0.7759549154664996,
+          "overall_ci_low": 0.7666781867668252,
+          "overall_ci_high": 0.7849662566379331
+        },
+        {
+          "order": 3,
+          "step_id": "egg_click",
+          "label": "点击砸蛋",
+          "reached_n": 3769,
+          "overall_rate": 0.4720100187852223,
+          "overall_ci_low": 0.4610764816526335,
+          "overall_ci_high": 0.4829704740537595
+        },
+        {
+          "order": 4,
+          "step_id": "lottery_open",
+          "label": "开奖",
+          "reached_n": 2800,
+          "overall_rate": 0.3506574827802129,
+          "overall_ci_low": 0.3402653629707987,
+          "overall_ci_high": 0.36119322620089445
+        },
+        {
+          "order": 5,
+          "step_id": "order_place",
+          "label": "下单",
+          "reached_n": 599,
+          "overall_rate": 0.07501565435190984,
+          "overall_ci_low": 0.06944010108046568,
+          "overall_ci_high": 0.08099991766514465
+        },
+        {
+          "order": 6,
+          "step_id": "pay_success",
+          "label": "支付成功",
+          "reached_n": 483,
+          "overall_rate": 0.060488415779586725,
+          "overall_ci_low": 0.05546799405343653,
+          "overall_ci_high": 0.0659315184816215
+        }
+      ],
+      "final_rate": 0.060488415779586725,
+      "final_ci_low": 0.05546799405343653,
+      "final_ci_high": 0.0659315184816215
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.G03",
+      "kind": "segment_group",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "group_key": "value:搜索结果",
+      "group_label": "搜索结果",
+      "entry_n": 7953,
+      "adequate_sample": true,
+      "stages": [
+        {
+          "order": 1,
+          "step_id": "impression",
+          "label": "活动曝光",
+          "reached_n": 7953,
+          "overall_rate": 1.0,
+          "overall_ci_low": 1.0,
+          "overall_ci_high": 1.0
+        },
+        {
+          "order": 2,
+          "step_id": "activity_enter",
+          "label": "进入活动页",
+          "reached_n": 6993,
+          "overall_rate": 0.8792908336476801,
+          "overall_ci_low": 0.8719470053430636,
+          "overall_ci_high": 0.8862684286608418
+        },
+        {
+          "order": 3,
+          "step_id": "egg_click",
+          "label": "点击砸蛋",
+          "reached_n": 5064,
+          "overall_rate": 0.6367408525084873,
+          "overall_ci_low": 0.6261072483719824,
+          "overall_ci_high": 0.6472424232604549
+        },
+        {
+          "order": 4,
+          "step_id": "lottery_open",
+          "label": "开奖",
+          "reached_n": 4264,
+          "overall_rate": 0.5361498805482208,
+          "overall_ci_low": 0.5251749593128049,
+          "overall_ci_high": 0.5470898964061152
+        },
+        {
+          "order": 5,
+          "step_id": "order_place",
+          "label": "下单",
+          "reached_n": 1317,
+          "overall_rate": 0.16559788758958882,
+          "overall_ci_low": 0.1575901677161872,
+          "overall_ci_high": 0.1739284973813144
+        },
+        {
+          "order": 6,
+          "step_id": "pay_success",
+          "label": "支付成功",
+          "reached_n": 1123,
+          "overall_rate": 0.1412045768892242,
+          "overall_ci_low": 0.1337243309852553,
+          "overall_ci_high": 0.14903126625321847
+        }
+      ],
+      "final_rate": 0.1412045768892242,
+      "final_ci_low": 0.1337243309852553,
+      "final_ci_high": 0.14903126625321847
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.G04",
+      "kind": "segment_group",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "group_key": "value:积分商城",
+      "group_label": "积分商城",
+      "entry_n": 8046,
+      "adequate_sample": true,
+      "stages": [
+        {
+          "order": 1,
+          "step_id": "impression",
+          "label": "活动曝光",
+          "reached_n": 8046,
+          "overall_rate": 1.0,
+          "overall_ci_low": 1.0,
+          "overall_ci_high": 1.0
+        },
+        {
+          "order": 2,
+          "step_id": "activity_enter",
+          "label": "进入活动页",
+          "reached_n": 6738,
+          "overall_rate": 0.837434750186428,
+          "overall_ci_low": 0.8292119527812429,
+          "overall_ci_high": 0.8453354936221917
+        },
+        {
+          "order": 3,
+          "step_id": "egg_click",
+          "label": "点击砸蛋",
+          "reached_n": 4489,
+          "overall_rate": 0.5579169773800646,
+          "overall_ci_low": 0.5470402680508156,
+          "overall_ci_high": 0.5687384096744147
+        },
+        {
+          "order": 4,
+          "step_id": "lottery_open",
+          "label": "开奖",
+          "reached_n": 3573,
+          "overall_rate": 0.44407158836689037,
+          "overall_ci_low": 0.4332442316322004,
+          "overall_ci_high": 0.45495232421253406
+        },
+        {
+          "order": 5,
+          "step_id": "order_place",
+          "label": "下单",
+          "reached_n": 974,
+          "overall_rate": 0.12105393984588615,
+          "overall_ci_low": 0.11410682364322224,
+          "overall_ci_high": 0.12836272918032365
+        },
+        {
+          "order": 6,
+          "step_id": "pay_success",
+          "label": "支付成功",
+          "reached_n": 793,
+          "overall_rate": 0.09855828983345762,
+          "overall_ci_low": 0.09223571212041312,
+          "overall_ci_high": 0.10526401094290377
+        }
+      ],
+      "final_rate": 0.09855828983345762,
+      "final_ci_low": 0.09223571212041312,
+      "final_ci_high": 0.10526401094290377
+    },
+    {
+      "evidence_id": "FUNNEL.SEGMENT.CHANNEL.G05",
+      "kind": "segment_group",
+      "dimension": "channel",
+      "dimension_label": "渠道",
+      "group_key": "value:首页 Banner",
+      "group_label": "首页 Banner",
+      "entry_n": 7954,
+      "adequate_sample": true,
+      "stages": [
+        {
+          "order": 1,
+          "step_id": "impression",
+          "label": "活动曝光",
+          "reached_n": 7954,
+          "overall_rate": 1.0,
+          "overall_ci_low": 1.0,
+          "overall_ci_high": 1.0
+        },
+        {
+          "order": 2,
+          "step_id": "activity_enter",
+          "label": "进入活动页",
+          "reached_n": 6629,
+          "overall_rate": 0.8334171486044757,
+          "overall_ci_low": 0.8250681448083476,
+          "overall_ci_high": 0.8414442539930757
+        },
+        {
+          "order": 3,
+          "step_id": "egg_click",
+          "label": "点击砸蛋",
+          "reached_n": 4446,
+          "overall_rate": 0.5589640432486799,
+          "overall_ci_low": 0.5480266822135467,
+          "overall_ci_high": 0.5698444773029945
+        },
+        {
+          "order": 4,
+          "step_id": "lottery_open",
+          "label": "开奖",
+          "reached_n": 3660,
+          "overall_rate": 0.46014583857178776,
+          "overall_ci_low": 0.44921449788255885,
+          "overall_ci_high": 0.4711156565593523
+        },
+        {
+          "order": 5,
+          "step_id": "order_place",
+          "label": "下单",
+          "reached_n": 1031,
+          "overall_rate": 0.12962031682172492,
+          "overall_ci_low": 0.1224171981933146,
+          "overall_ci_high": 0.13718101942772853
+        },
+        {
+          "order": 6,
+          "step_id": "pay_success",
+          "label": "支付成功",
+          "reached_n": 852,
+          "overall_rate": 0.10711591651998995,
+          "overall_ci_low": 0.10050815200286818,
+          "overall_ci_high": 0.11410299194341826
+        }
+      ],
+      "final_rate": 0.10711591651998995,
+      "final_ci_low": 0.10050815200286818,
+      "final_ci_high": 0.11410299194341826
+    },
+    {
+      "evidence_id": "FUNNEL.PATH.DROPOFF",
+      "kind": "post_dropoff",
+      "label": "流失后记录到的下一步",
+      "availability": "not_requested",
+      "reason": "本次计划未要求分析流失后的下一步事件。",
+      "stages": []
+    }
+  ]
+}

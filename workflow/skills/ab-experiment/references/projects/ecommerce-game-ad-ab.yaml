@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: "ecommerce-game-ad-ab"
+description: "电商互动游戏广告推荐六臂实验的用户级汇总数据约定"
+
+source:
+  kind: unit_summary
+  unit_column: "user_id"
+  arm_column: "group_id"
+  arm_label_column: "channel"
+  time_column: "timestamp"
+  sheet: null
+
+arms:
+  control:
+    id: "0"
+    label: "无广告"
+  treatments:
+    - id: "1"
+      label: "首页 Banner"
+    - id: "2"
+      label: "Push 通知"
+    - id: "3"
+      label: "搜索结果"
+    - id: "4"
+      label: "好友分享"
+    - id: "5"
+      label: "积分商城"
+
+metrics:
+  cvr:
+    display_name: "下单转化率"
+    description: "全部随机分配用户中 is_converted=1 的用户占比；未下单用户保留在分母"
+    type: unit_field
+    column: "is_converted"
+    denominator: all_units
+    higher_is_better: true
+    value_unit: proportion
+
+  total_gmv:
+    display_name: "总GMV"
+    description: "全部随机分配用户 payment_amount 之和；等样本量下组间总额比较与用户级支付金额均值 Welch 检验等价"
+    type: unit_field
+    column: "payment_amount"
+    denominator: all_units
+    higher_is_better: true
+    value_unit: currency

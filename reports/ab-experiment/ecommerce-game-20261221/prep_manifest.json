@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "source_kind": "unit_summary",
+  "source_rows": 211896,
+  "unit_count": 211896,
+  "arms": [
+    {
+      "id": "0",
+      "label": "无广告",
+      "role": "control",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "无广告"
+    },
+    {
+      "id": "1",
+      "label": "首页 Banner",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "首页 Banner"
+    },
+    {
+      "id": "2",
+      "label": "Push 通知",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "Push 通知"
+    },
+    {
+      "id": "3",
+      "label": "搜索结果",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "搜索结果"
+    },
+    {
+      "id": "4",
+      "label": "好友分享",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "好友分享"
+    },
+    {
+      "id": "5",
+      "label": "积分商城",
+      "role": "treatment",
+      "event_rows": 35316,
+      "unique_units": 35316,
+      "source_label": "积分商城"
+    }
+  ],
+  "time": {
+    "column": "timestamp",
+    "start": "2026-11-01 00:00:00",
+    "end": "2026-11-14 23:59:55",
+    "invalid_rows": 0
+  },
+  "metrics": [
+    {
+      "id": "cvr",
+      "display_name": "下单转化率",
+      "type": "unit_field",
+      "unit": "proportion",
+      "non_zero_units": 29152,
+      "total": 29152.0
+    },
+    {
+      "id": "total_gmv",
+      "display_name": "总GMV",
+      "type": "unit_field",
+      "unit": "currency",
+      "non_zero_units": 29152,
+      "total": 2826871.24
+    }
+  ],
+  "checks": [
+    {
+      "code": "single_arm_per_unit",
+      "status": "passed",
+      "detail": "每个随机化单元只属于一个实验组"
+    },
+    {
+      "code": "arm_values_match_plan",
+      "status": "passed",
+      "detail": "数据中的组别与计划完全一致"
+    }
+  ]
+}

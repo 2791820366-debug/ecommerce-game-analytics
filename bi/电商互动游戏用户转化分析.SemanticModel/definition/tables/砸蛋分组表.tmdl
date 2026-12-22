@@ -1,0 +1,35 @@
+table 砸蛋分组表
+	lineageTag: b4cef147-4d61-4ede-ab82-6cd7a4f7f896
+
+	column 分组ID
+		formatString: 0
+		lineageTag: 20ec3164-71f1-4d77-a3f0-2992411f08ab
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [分组ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 砸蛋分组
+		lineageTag: 0f8003b8-2196-436f-91a4-c40fa015ce88
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [砸蛋分组]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 砸蛋分组表 = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "分组ID", INTEGER,
+				    "砸蛋分组", STRING,
+				    {
+				        {1, "1次"},
+				        {2, "2次"},
+				        {3, "3次以上"}
+				    }
+				)
+
+	annotation PBI_Id = 052887fd05254483b67440fedcd2e170
+

@@ -1,0 +1,128 @@
+table 'exercises dws_user_daily_funnel'
+	lineageTag: e009c19a-ab26-4d71-99a9-dec926d38515
+
+	column user_id
+		dataType: string
+		lineageTag: dc0d591f-35b6-45bc-903a-0b9aeaa6f18f
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 日期
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33be7af5-5da9-4cc1-8741-b422f4caf9e7
+		summarizeBy: none
+		sourceColumn: 日期
+
+		variation Variation
+			isDefault
+			relationship: 393a77c5-e90d-43fe-ab73-46f65072a496
+			defaultHierarchy: LocalDateTable_194e64bb-0bc0-4c4b-8f44-89b101439d6a.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column event_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 90ff2190-2a6a-4320-a9c6-bba32390e206
+		summarizeBy: sum
+		sourceColumn: event_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column reward_type
+		dataType: string
+		lineageTag: a6669179-d012-47f2-9dea-3407e93a7e56
+		summarizeBy: none
+		sourceColumn: reward_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pay_success
+		dataType: int64
+		formatString: 0
+		lineageTag: e02cd529-910e-4ac9-a6bb-cc4e5d66fc8c
+		summarizeBy: sum
+		sourceColumn: is_pay_success
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily_gmv
+		dataType: double
+		lineageTag: 5ee13d9c-dc82-44a6-b8ba-55398d417e03
+		summarizeBy: sum
+		sourceColumn: daily_gmv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_exposure
+		dataType: int64
+		formatString: 0
+		lineageTag: ec78b89f-dfd6-4991-ba87-e94bbcfd1c1a
+		summarizeBy: sum
+		sourceColumn: is_exposure
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_enter
+		dataType: int64
+		formatString: 0
+		lineageTag: bc5d6fa3-96ac-44fb-bede-7f74398e2180
+		summarizeBy: sum
+		sourceColumn: is_enter
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_egg_click
+		dataType: int64
+		formatString: 0
+		lineageTag: a21a7cac-68a1-4123-92ed-104b90218876
+		summarizeBy: sum
+		sourceColumn: is_egg_click
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_lottery_open
+		dataType: int64
+		formatString: 0
+		lineageTag: 043e4ac2-6a3b-4fd5-bf55-9271a0f51182
+		summarizeBy: sum
+		sourceColumn: is_lottery_open
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_order_place
+		dataType: int64
+		formatString: 0
+		lineageTag: 978e6132-9251-4f2d-a1e6-adef2994e6ba
+		summarizeBy: sum
+		sourceColumn: is_order_place
+
+		annotation SummarizationSetBy = Automatic
+
+	column egg_click_times
+		dataType: int64
+		lineageTag: 030a0310-d2ba-4fca-9814-44073098852a
+		summarizeBy: sum
+		sourceColumn: egg_click_times
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'exercises dws_user_daily_funnel' = m
+		mode: import
+		source =
+				let
+				    源 = MySQL.Database("localhost", "exercises", [ReturnSingleDatabase=true]),
+				    exercises_dws_user_daily_funnel = 源{[Schema="exercises",Item="dws_user_daily_funnel"]}[Data],
+				    重命名的列 = Table.RenameColumns(exercises_dws_user_daily_funnel,{{"event_date", "日期"}})
+				in
+				    重命名的列
+

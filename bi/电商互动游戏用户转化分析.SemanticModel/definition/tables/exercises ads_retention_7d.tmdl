@@ -1,0 +1,64 @@
+table 'exercises ads_retention_7d'
+	lineageTag: 8e9e808c-c183-4d1a-ac8c-b8f5a2d8f356
+
+	column base_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6fa2da7d-477d-4e80-9cc9-795d28a113e1
+		summarizeBy: none
+		sourceColumn: base_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reward_type
+		dataType: string
+		lineageTag: 2d43b91f-ca00-46a8-b5c0-4396e3cdb39b
+		summarizeBy: none
+		sourceColumn: reward_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_activity_uv
+		dataType: int64
+		formatString: 0
+		lineageTag: 79657d4c-6367-449f-a0bd-184bc958faa7
+		summarizeBy: sum
+		sourceColumn: base_activity_uv
+
+		annotation SummarizationSetBy = Automatic
+
+	column day7_revisit_uv
+		dataType: int64
+		formatString: 0
+		lineageTag: 17b7be58-0ead-4e44-87cf-88a73fb8e03c
+		summarizeBy: sum
+		sourceColumn: day7_revisit_uv
+
+		annotation SummarizationSetBy = Automatic
+
+	column 日期 = 'exercises ads_retention_7d'[base_date] + 7
+		formatString: Long Date
+		lineageTag: 90358a7e-f380-4fc0-9a14-d623ed01da77
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'exercises ads_retention_7d' = m
+		mode: import
+		source =
+				let
+				    源 = MySQL.Database("localhost", "exercises", [ReturnSingleDatabase=true]),
+				    exercises_ads_retention_7d = 源{[Schema="exercises",Item="ads_retention_7d"]}[Data]
+				in
+				    exercises_ads_retention_7d
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table
+

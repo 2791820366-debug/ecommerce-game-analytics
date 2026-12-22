@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "ok": true,
+  "checks": [
+    {
+      "name": "project_and_plan",
+      "status": "passed"
+    },
+    {
+      "name": "data_profile",
+      "status": "passed"
+    },
+    {
+      "name": "unit_preparation",
+      "status": "passed"
+    },
+    {
+      "name": "evidence_invariants",
+      "status": "passed"
+    },
+    {
+      "name": "report_claims_and_references",
+      "status": "passed"
+    },
+    {
+      "name": "offline_html",
+      "status": "passed"
+    },
+    {
+      "name": "statistical_fields_rendered",
+      "status": "passed"
+    }
+  ]
+}

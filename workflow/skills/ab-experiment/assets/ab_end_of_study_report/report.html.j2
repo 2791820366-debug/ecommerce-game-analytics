@@ -1,0 +1,354 @@
+{# Fixed template for the AB fixed-horizon end-of-study report. #}
+<!doctype html>
+<html lang="zh-CN" data-report-ready="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{{ report.experiment.title }} — 固定周期 A/B 实验期末分析报告">
+  <title>{{ report.experiment.title }}｜AB 实验期末报告</title>
+  <style>{{ css|safe }}</style>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="返回报告顶部">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>
+        <strong>Experiment Signal</strong>
+        <small>固定周期 A/B · 期末报告</small>
+      </span>
+    </a>
+    <div class="masthead-actions">
+      <span class="report-state"><span class="pulse"></span>证据已校验</span>
+      <button class="print-button" type="button" id="printButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2m-10-4h10v7H7z"/></svg>
+        打印 / 保存 PDF
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">FIXED-HORIZON EXPERIMENT REPORT <span>·</span> {{ report.experiment.id }}</p>
+        <h1>{{ report.experiment.title }}</h1>
+        <p class="hero-question">{{ report.experiment.question }}</p>
+        <div class="meta-row" aria-label="报告基本信息">
+          <span class="meta-chip">
+            <b>观察窗口</b>
+            {% if evidence.source.time %}
+              {{ evidence.source.time.start[:10] }} — {{ evidence.source.time.end[:10] }}
+            {% else %}
+              文件完整范围
+            {% endif %}
+          </span>
+          <span class="meta-chip"><b>随机化单元</b>{{ evidence.source.units }} 个用户</span>
+          <span class="meta-chip"><b>输入粒度</b>{{ "事件明细" if evidence.source.kind == "event_detail" else "用户汇总" }}</span>
+          <span class="meta-chip"><b>比较方式</b>各实验组 vs 公共对照组</span>
+        </div>
+      </div>
+
+      <aside class="decision-panel tone-{{ report.decision.tone }} reveal" aria-labelledby="decisionLabel">
+        <div class="decision-kicker">
+          <span class="decision-dot"></span>
+          <span id="decisionLabel">核心判断</span>
+        </div>
+        <span class="decision-label">{{ report.decision.label }}</span>
+        <h2>{{ report.decision.headline }}</h2>
+        <p>{{ report.decision.summary }}</p>
+        <div class="decision-foot">
+          <span>结论基于证据账本自动校验</span>
+          <a href="#recommendations">查看建议 <span aria-hidden="true">↘</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="key-figures reveal" aria-label="核心数字">
+      {% for item in report.key_figures %}
+      <article class="figure-card tone-{{ item.tone }}">
+        <p>{{ item.label }}</p>
+        <strong>{{ item.value }}</strong>
+        <span>{{ item.detail }}</span>
+      </article>
+      {% endfor %}
+    </section>
+
+    <nav class="section-nav reveal" aria-label="报告目录">
+      <a href="#primary"><span>01</span>主指标</a>
+      <a href="#comparison"><span>02</span>各组比较</a>
+      <a href="#quality"><span>03</span>SRM 与数据质量</a>
+      <a href="#recommendations"><span>04</span>条件式建议</a>
+      <a href="#method"><span>05</span>口径与局限</a>
+    </nav>
+
+    <section class="report-section reveal" id="primary">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">01 / PRIMARY OUTCOME</p>
+          <h2>{{ primary.display_name }}</h2>
+        </div>
+        <p class="section-intro">{{ primary.description }}。效应定义为实验组相对对照组的变化；本报告将“统计信号”与“能否全量”分开判断。</p>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">效应与不确定性</span>
+            <h3>相对对照组的差值 · 森林图</h3>
+          </div>
+          <div class="chart-legend" aria-label="图例">
+            <span><i class="legend-dot good"></i>显著有利</span>
+            <span><i class="legend-dot neutral"></i>未显著</span>
+            <span><i class="legend-dot bad"></i>显著不利</span>
+          </div>
+        </div>
+        <div class="chart-wrap">{{ charts.forest|safe }}</div>
+        <p class="chart-note">圆点为组间差值，横线为单个比较的 95% 置信区间；检验统计量、原始 p 值与 Holm 校正 p 值见下方比较表。是否显著以 Holm 校正后的 p 值为准。</p>
+      </div>
+
+      <div class="chart-card compact">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">绝对水平</span>
+            <h3>各组{{ primary.display_name }}与样本基数</h3>
+          </div>
+        </div>
+        <div class="chart-wrap">{{ charts.rates|safe }}</div>
+      </div>
+
+      <div class="insight-grid">
+        {% for claim in report.claims %}
+          {% if claim.id not in ["claim_srm", "claim_grain"] %}
+          <article class="insight-card tone-{{ claim.tone }}">
+            <div class="insight-rule"></div>
+            <h3>{{ claim.title }}</h3>
+            <p>{{ claim.text }}</p>
+            <div class="ref-row">
+              {% for ref in claim.evidence_refs %}<code>{{ ref }}</code>{% endfor %}
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="comparison">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">02 / ARM COMPARISON</p>
+          <h2>各实验组与对照组</h2>
+        </div>
+        <p class="section-intro">{{ evidence.metrics[0].comparisons|length }} 个实验组共享同一个对照组。每个指标内对 {{ evidence.metrics[0].comparisons|length }} 个比较做 Holm 校正，并逐项列出检验统计量、原始 p 值、校正后 p 值与 95% 置信区间。</p>
+      </div>
+
+      {% for metric in evidence.metrics %}
+      <div class="metric-table-block">
+        <div class="metric-table-heading">
+          <div>
+            <span class="card-kicker">{{ "PRIMARY OUTCOME" if metric.role == "primary" else "GUARDRAIL" }}</span>
+            <h3>{{ metric.display_name }}</h3>
+          </div>
+          <div class="metric-table-meta">
+            <span class="status-pill {{ "good" if metric.role == "primary" else "neutral" }}">{{ "主指标" if metric.role == "primary" else "护栏指标" }}</span>
+            <p>{{ metric.description }}</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">实验组</th>
+                  <th scope="col">随机用户</th>
+                  {% if metric.metric_kind == "binary" %}<th scope="col">成功用户</th>{% endif %}
+                  <th scope="col">{{ metric.display_name }}<small>组内值 · 95% CI</small></th>
+                  <th scope="col">相对对照组差值<small>95% CI</small></th>
+                  <th scope="col">相对变化</th>
+                  <th scope="col">检验统计量</th>
+                  <th scope="col">原始 p</th>
+                  <th scope="col">Holm 校正 p</th>
+                  <th scope="col">判断</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="control-row">
+                  <td><span class="arm-tag control">对照</span><strong>{{ metric.control.label }}</strong></td>
+                  <td>{{ "{:,}".format(metric.control.n) }}</td>
+                  {% if metric.metric_kind == "binary" %}<td>{{ "{:,}".format(metric.control.successes) }}</td>{% endif %}
+                  <td>
+                    <strong>{{ format_metric_value(metric.control.value, metric) }}</strong>
+                    <small>{{ format_value_interval(metric.control, metric) }}</small>
+                  </td>
+                  <td>基准</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="status-pill neutral">基准</span></td>
+                </tr>
+                {% for item in metric.comparisons %}
+                <tr data-evidence-id="{{ item.evidence_id }}">
+                  <td><strong>{{ item.label }}</strong><small>group {{ item.arm_id }}</small></td>
+                  <td>{{ "{:,}".format(item.n) }}</td>
+                  {% if metric.metric_kind == "binary" %}<td>{{ "{:,}".format(item.successes) }}</td>{% endif %}
+                  <td>
+                    <strong>{{ format_metric_value(item.value, metric) }}</strong>
+                    <small>{{ format_value_interval(item, metric) }}</small>
+                  </td>
+                  <td>
+                    <strong>{{ format_delta(item.absolute_difference, metric) }}</strong>
+                    <small>{{ format_interval(item, metric) }}</small>
+                  </td>
+                  <td>{% if item.relative_lift is not none %}{{ pct(item.relative_lift, signed=true) }}{% else %}不可计算{% endif %}</td>
+                  <td><strong>{{ format_test_statistic(item) }}</strong></td>
+                  <td><strong>{{ format_p(item.p_value_raw) }}</strong></td>
+                  <td><strong>{{ format_p(item.p_value_adjusted) }}</strong><small>Holm 校正</small></td>
+                  <td>
+                    {% if item.favorable %}
+                    <span class="status-pill good">显著有利</span>
+                    {% elif item.unfavorable %}
+                    <span class="status-pill bad">显著不利</span>
+                    {% else %}
+                    <span class="status-pill neutral">未显著</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">比例指标使用合并比例的双侧 z 检验；连续指标使用 Welch 双侧 t 检验，并给出 Welch–Satterthwaite 自由度。置信区间为单个比较的 95% CI；显著性以 Holm 校正后 p &lt; 0.05 为准。</p>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="report-section reveal" id="quality">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">03 / VALIDITY &amp; SRM</p>
+          <h2>样本比例与数据粒度</h2>
+        </div>
+        <p class="section-intro">先确认实验分配是否可信，再解释指标高低。期末 SRM 在随机化单元层面计算，事件行数不进入检验。</p>
+      </div>
+
+      <div class="quality-layout">
+        <div class="chart-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">期末样本比例检验</span>
+              <h3>观察人数 vs 计划期望人数</h3>
+            </div>
+            <span class="status-pill {{ report.key_figures[3].tone }}">{{ evidence.srm.label }}</span>
+          </div>
+          <div class="chart-wrap">{{ charts.srm|safe }}</div>
+          <p class="chart-note">卡方拟合优度检验；警戒阈值 p &lt; 0.01，严重失衡阈值 p &lt; 0.001。期望人数 = 全部随机化用户 × 计划分配比例。</p>
+        </div>
+
+        <aside class="srm-score tone-{{ report.key_figures[3].tone }}">
+          <p class="card-kicker">SRM RESULT</p>
+          <div class="srm-metric">
+            <strong>{{ format_p(evidence.srm.p_value) }}</strong>
+            <span>p-value</span>
+          </div>
+          <dl>
+            <div><dt>检验统计量</dt><dd>χ² = {{ "%.3f"|format(evidence.srm.statistic) }}</dd></div>
+            <div><dt>自由度</dt><dd>{{ evidence.srm.degrees_of_freedom }}</dd></div>
+            <div><dt>随机化用户</dt><dd>{{ evidence.srm.total_units }}</dd></div>
+            <div><dt>检验方法</dt><dd>卡方拟合优度</dd></div>
+          </dl>
+          <p class="srm-caveat">通过 SRM 只代表期末累计人数与计划比例相容，不代表曝光日志和埋点已被完全验证。</p>
+        </aside>
+      </div>
+
+      <div class="insight-grid quality-claims">
+        {% for claim in report.claims %}
+          {% if claim.id in ["claim_srm", "claim_grain"] %}
+          <article class="insight-card tone-{{ claim.tone }}">
+            <div class="insight-rule"></div>
+            <h3>{{ claim.title }}</h3>
+            <p>{{ claim.text }}</p>
+            <div class="ref-row">
+              {% for ref in claim.evidence_refs %}<code>{{ ref }}</code>{% endfor %}
+            </div>
+          </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="recommendations">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">04 / CONDITIONAL ACTION</p>
+          <h2>有条件地行动</h2>
+        </div>
+        <p class="section-intro">这些建议不是自动的上线指令。每条建议都写明触发条件、行动和证据依据，便于在业务门槛明确后更新。</p>
+      </div>
+
+      <div class="recommendation-grid">
+        {% for item in report.recommendations %}
+        <article class="recommendation-card tone-{{ item.tone }}">
+          <div class="recommendation-top">
+            <span class="recommendation-number">{{ "%02d"|format(loop.index) }}</span>
+            <span class="status-pill {{ item.tone }}">{{ "优先行动" if item.tone in ["bad", "good"] else "条件检查" }}</span>
+          </div>
+          <p class="condition">{{ item.condition }}</p>
+          <h3>{{ item.action }}</h3>
+          <p class="reason">{{ item.reason }}</p>
+          <div class="ref-row">
+            {% for ref in item.evidence_refs %}<code>{{ ref }}</code>{% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="method">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">05 / METHOD &amp; LIMITS</p>
+          <h2>口径、方法与局限</h2>
+        </div>
+        <p class="section-intro">阅读结论时需要同时看到计算方法与数据边界。数字来自固定脚本，结论通过证据编号回指计算结果。</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="card-kicker">方法与口径</span>
+          <dl class="method-list">
+            <div><dt>分析窗口</dt><dd>文件覆盖的完整观察周期</dd></div>
+            <div><dt>主指标公式</dt><dd>{{ primary.description }}</dd></div>
+            <div><dt>组间效应</dt><dd>{{ evidence.method.binary_effect if primary.metric_kind == "binary" else evidence.method.continuous_effect }}</dd></div>
+            <div><dt>置信区间</dt><dd>{{ evidence.method.binary_ci if primary.metric_kind == "binary" else evidence.method.continuous_ci }}</dd></div>
+            <div><dt>显著性检验</dt><dd>{{ evidence.method.binary_p_value if primary.metric_kind == "binary" else evidence.method.continuous_p_value }}</dd></div>
+            <div><dt>多重比较</dt><dd>{{ evidence.method.multiplicity }}；判定规则：{{ evidence.method.significance_rule }}</dd></div>
+          </dl>
+        </article>
+
+        <article class="method-card limits">
+          <span class="card-kicker">阅读边界</span>
+          <ol>
+            {% for item in report.limitations %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <strong>Experiment Signal</strong>
+          <p>由 <code>ab-experiment</code> 固定流程生成 · 证据与结论可追溯</p>
+        </div>
+      </div>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </main>
+  <script>{{ js|safe }}</script>
+</body>
+</html>

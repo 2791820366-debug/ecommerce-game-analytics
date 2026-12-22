@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN" data-report-ready="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ report.title }} · 漏斗分析报告</title>
+  <style>{{ styles|safe }}</style>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回报告顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/></svg>
+      </span>
+      <span>
+        <strong>Funnel Lens</strong>
+        <small>离线分析报告</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="报告章节">
+      <a href="#overview">总览</a>
+      <a href="#loss">流失</a>
+      <a href="#speed">速度与队列</a>
+      <a href="#segments">分群</a>
+      <a href="#evidence">证据账本</a>
+    </nav>
+    <span class="verified-badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg>
+      证据已校验
+    </span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 可复算证据 · 固定口径 · 单文件离线报告</p>
+        <h1>{{ summary.title }}</h1>
+        <p class="hero-question">{{ summary.question }}</p>
+        <div class="meta-row">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c.8-4 3.2-6 7-6s6.2 2 7 6"/></svg>
+            {{ summary.entity_label }}
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            转化窗口 {{ summary.conversion_window_days }} 天
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 3v4m10-4v4M5 11h14v9H5z"/></svg>
+            {{ summary.analysis_window.start[:10] }} 至 {{ summary.analysis_window.observation_end[:10] }}
+          </span>
+        </div>
+        <p class="hero-question" role="note">
+          <strong>口径提示：</strong>本报告采用<strong>成熟观察窗口</strong>，只把转化窗口已完整结束的实体纳入主漏斗分母。
+          这与 MySQL / Power BI 的实时漏斗宽表不同：实时宽表保留全部已观测用户，不筛选窗口成熟度，因此两者的 UV 与转化率不可直接对等。
+        </p>
+      </div>
+      <div class="hero-figure">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-number">
+          <span>总体转化率</span>
+          <strong>{{ pct(summary.overall_rate) }}</strong>
+          <small>95% Wilson 区间 {{ pct(summary.overall_ci_low) }}–{{ pct(summary.overall_ci_high) }}</small>
+        </div>
+        <div class="hero-mini">
+          <div><b>{{ summary.entry_count }}</b><span>完整观察入组</span></div>
+          <div><b>{{ summary.final_reached_n }}</b><span>完成全部步骤</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-strip" aria-label="四个优先指标">
+      <article class="metric-card">
+        <span class="metric-icon icon-teal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
+        </span>
+        <div><small>完整观察入组</small><strong>{{ summary.entry_count }}</strong><span>{{ summary.entity_label }}</span></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon icon-blue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+        </span>
+        <div><small>完成全链路</small><strong>{{ summary.final_reached_n }}</strong><span>{{ pct(summary.overall_rate) }} 的入组实体</span></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon icon-amber">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        </span>
+        <div><small>最弱条件转化</small><strong>{{ pct(weakest.conversion_rate) }}</strong><span>{{ weakest.label }}</span></div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon icon-red">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </span>
+        <div><small>最大绝对流失</small><strong>{{ largest.dropoff_n }}</strong><span>{{ largest.label }}</span></div>
+      </article>
+    </section>
+
+    <section class="report-section reveal" id="findings">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Executive findings</span>
+          <h2>核心发现</h2>
+        </div>
+        <p>每条结论都由固定规则从证据生成；切换数字或文本都会被校验拦截。</p>
+      </div>
+      <div class="finding-grid">
+        {% for claim in findings %}
+        <article class="claim-card {% if loop.first %}claim-featured{% endif %}" data-claim-id="{{ claim.claim_id }}" data-claim-evidence="{{ claim.evidence_ids|join(' ') }}">
+          <div class="claim-top">
+            <span class="claim-index">{{ "%02d"|format(loop.index) }}</span>
+            <h3>{{ claim.title }}</h3>
+          </div>
+          <p>{{ claim.text }}</p>
+          <div class="evidence-links">
+            {% for ref in claim.evidence_links %}
+            <a href="#ev-{{ ref.anchor }}" title="{{ ref.id }}">{{ ref.id }}</a>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="overview">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Stage overview</span>
+          <h2>漏斗总览</h2>
+        </div>
+        <p>长条表示占全部入组实体的累计到达率；步骤之间单独标出相邻条件转化。</p>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-head">
+          <div><h3>从进入到完成全链路</h3><p>数字同时保留人数、总体占比与相邻转化，不用单一百分比掩盖规模。</p></div>
+          <span class="panel-note">首次进入 · 严格向后匹配</span>
+        </div>
+        <div class="chart-scroll">{{ charts.funnel|safe }}</div>
+      </div>
+      <div class="table-panel">
+        <div class="panel-head compact-head">
+          <div><h3>逐步口径表</h3><p>Wilson 区间反映该比例在当前分母下的抽样不确定性。</p></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>步骤</th><th>事件</th><th>到达</th><th>总体到达率</th><th>相邻转化</th><th>95% 区间</th><th>证据</th></tr></thead>
+            <tbody>
+              {% for stage in stages %}
+              <tr>
+                <td><span class="step-badge">{{ stage.order }}</span>{{ stage.label }}</td>
+                <td><code>{{ stage.event_id }}</code></td>
+                <td>{{ stage.reached_n }}</td>
+                <td><strong>{{ pct(stage.overall_rate) }}</strong></td>
+                <td>{% if stage.order == 1 %}<span class="muted">入组基线</span>{% else %}{{ pct(stage.step_conversion) }}{% endif %}</td>
+                <td>{% if stage.order == 1 %}—{% else %}{{ pct(stage.overall_ci_low) }}–{{ pct(stage.overall_ci_high) }}{% endif %}</td>
+                <td><a class="evidence-pill" href="#ev-{{ stage.evidence_id|replace('.', '-') }}">{{ stage.evidence_id }}</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="loss">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Loss priority</span>
+          <h2>流失优先级：率与量分开看</h2>
+        </div>
+        <p>条件流失率最高的步骤不一定流失人数最多；两张尺度并列，避免把小分母波动误当成最大业务损失。</p>
+      </div>
+      <div class="dual-callout">
+        <article class="priority-card priority-red">
+          <span class="priority-label">最弱条件转化</span>
+          <h3>{{ weakest.label }}</h3>
+          <div class="priority-value">{{ pct(weakest.dropoff_rate) }} <small>条件流失率</small></div>
+          <p>{{ weakest.dropoff_n }} 个实体止步于此，占到达上一步人数的 {{ pct(weakest.dropoff_rate) }}。</p>
+          <a class="evidence-pill" href="#ev-{{ weakest.evidence_id|replace('.', '-') }}">{{ weakest.evidence_id }}</a>
+        </article>
+        <article class="priority-card priority-amber">
+          <span class="priority-label">最大绝对流失</span>
+          <h3>{{ largest.label }}</h3>
+          <div class="priority-value">{{ largest.dropoff_n }} <small>个流失实体</small></div>
+          <p>占全部入组实体的 {{ pct(largest.loss_share_of_entry) }}；相邻转化率为 {{ pct(largest.conversion_rate) }}。</p>
+          <a class="evidence-pill" href="#ev-{{ largest.evidence_id|replace('.', '-') }}">{{ largest.evidence_id }}</a>
+        </article>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-head">
+          <div><h3>每一步的两把尺子</h3><p>左：条件流失率；右：绝对流失人数，条形长度按人数相对最大值缩放。</p></div>
+        </div>
+        <div class="chart-scroll">{{ charts.loss|safe }}</div>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="speed">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Speed & cohorts</span>
+          <h2>转化速度与入组队列</h2>
+        </div>
+        <p>耗时只描述完成全链路的实体；队列只纳入转化窗口已经完整结束的入组实体。</p>
+      </div>
+      <div class="two-column">
+        <article class="chart-panel">
+          <div class="panel-head">
+            <div><h3>完整转化累计曲线</h3><p>横轴为耗时，纵轴为已转化实体中不超过该耗时的累计占比。</p></div>
+          </div>
+          {% if charts.lag %}
+          <div class="chart-scroll">{{ charts.lag|safe }}</div>
+          <div class="stat-row">
+            <div><small>中位耗时</small><strong>{{ hours_text(lag.p50_hours) }}</strong></div>
+            <div><small>P75</small><strong>{{ hours_text(lag.p75_hours) }}</strong></div>
+            <div><small>P90</small><strong>{{ hours_text(lag.p90_hours) }}</strong></div>
+          </div>
+          {% else %}
+          <div class="empty-state"><strong>无法计算耗时</strong><p>{{ lag.reason }}</p></div>
+          {% endif %}
+        </article>
+        <article class="chart-panel">
+          <div class="panel-head">
+            <div><h3>时间与范围</h3><p>主分母只包含完整观察队列；近期未成熟实体单列。</p></div>
+          </div>
+          <div class="window-card">
+            <div class="window-line"><span>入组窗口</span><b>{{ summary.analysis_window.start[:16]|replace('T', ' ') }} → {{ summary.analysis_window.entry_end[:16]|replace('T', ' ') }}</b></div>
+            <div class="window-line"><span>观察截止</span><b>{{ summary.analysis_window.observation_end[:16]|replace('T', ' ') }}</b></div>
+            <div class="window-line"><span>转化窗口</span><b>自首次首步事件起 {{ summary.conversion_window_days }} 天</b></div>
+            <div class="window-line accent"><span>未成熟排除</span><b>{{ quality.excluded_immature_entries }} 个已进入首步的实体</b></div>
+          </div>
+          <p class="small-note">匹配要求后一步时间严格晚于前一步，并在各自入组实体的转化窗口内完成。窗口外或倒序事件不会被倒推成转化。</p>
+          <p class="small-note"><strong>与实时 BI 的差异：</strong>本报告会排除观察窗尚未结束的近期实体；MySQL / Power BI 的实时漏斗宽表则不筛成熟度，按自然日保留全部已观测行为。</p>
+        </article>
+      </div>
+      <div class="chart-panel">
+        <div class="panel-head">
+          <div><h3>完整观察队列的最终转化率</h3><p>点表示队列转化率，竖线为 95% Wilson 区间；n 为该队列入组人数。</p></div>
+          <span class="panel-note">{{ {"day": "按日", "week": "按周", "month": "按月"}[trend.granularity] }}汇总</span>
+        </div>
+        {% if charts.trend %}
+        <div class="chart-scroll">{{ charts.trend|safe }}</div>
+        {% else %}
+        <div class="empty-state"><strong>暂无队列曲线</strong><p>{{ trend.reason }}</p></div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="segments">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Segments & next events</span>
+          <h2>分群差异与流失后的可观测线索</h2>
+        </div>
+        <p>分群和流失后的下一步都是描述性证据，不用来宣称因果，也不会替代主体漏斗。</p>
+      </div>
+      {% if segment_views %}
+        {% for view in segment_views %}
+        <div class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <h3>{{ view.summary.dimension_label }}</h3>
+              <p>共 {{ view.summary.group_count }} 组；达到最小样本阈值 {{ view.summary.min_group_denominator }} 的组有 {{ view.summary.adequate_group_count }} 个。空心灰点表示样本不足。</p>
+            </div>
+            <a class="evidence-pill" href="#ev-{{ view.summary.evidence_id|replace('.', '-') }}">{{ view.summary.evidence_id }}</a>
+          </div>
+          <div class="chart-scroll">{{ view.chart|safe }}</div>
+          <details class="details-table">
+            <summary>查看全部组与各阶段人数</summary>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>组</th><th>入组</th>{% for stage in stages %}<th>{{ stage.label }}</th>{% endfor %}<th>最终转化</th><th>证据</th></tr></thead>
+                <tbody>
+                  {% for group in view.groups %}
+                  <tr>
+                    <td>{{ group.group_label }}{% if not group.adequate_sample %} <span class="low-tag">样本不足</span>{% endif %}</td>
+                    <td>{{ group.entry_n }}</td>
+                    {% for st in group.stages %}<td>{{ st.reached_n }}</td>{% endfor %}
+                    <td>{{ pct(group.final_rate) }}</td>
+                    <td><a class="evidence-pill" href="#ev-{{ group.evidence_id|replace('.', '-') }}">{{ group.evidence_id }}</a></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        {% endfor %}
+      {% else %}
+      <div class="empty-state standalone"><strong>本次未设置分群维度</strong><p>报告仍保留完整漏斗、耗时、队列和证据账本。</p></div>
+      {% endif %}
+
+      <div class="path-panel">
+        <div class="panel-head">
+          <div>
+            <h3>流失后记录到的下一步</h3>
+            <p>{{ path.reason }}</p>
+          </div>
+          <a class="evidence-pill" href="#ev-{{ path.evidence_id|replace('.', '-') }}">{{ path.evidence_id }}</a>
+        </div>
+        {% if path.stages and path.availability in ['available', 'observed_no_recorded_event'] %}
+        <div class="path-grid">
+          {% for stage in path.stages %}
+          <article class="path-card">
+            <div class="path-card-head">
+              <div><small>{{ stage.label }}</small><strong>{{ stage.dropped_n }} <span>个流失</span></strong></div>
+              <div class="path-ratio"><b>{{ stage.recorded_next_n }}</b><span>记录到后续事件</span></div>
+            </div>
+            <div class="coverage-bar"><span style="width: {{ (100 * stage.recorded_next_n / stage.dropped_n) if stage.dropped_n else 0 }}%"></span></div>
+            {% if stage.top_next_events %}
+            <div class="path-events">
+              {% for event in stage.top_next_events %}
+              <div class="path-event">
+                <div><span>{{ event.event_label }}</span><b>{{ event.entities }}</b></div>
+                <div class="event-bar"><span style="width: {{ event.share_of_dropped * 100 }}%"></span></div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="small-note">该步流失实体在剩余窗口内均未记录到后续事件。</p>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state embedded">
+          <strong>{% if path.availability == 'not_applicable' %}当前数据不支持判断去向{% elif path.availability == 'not_requested' %}本次未启用该诊断{% else %}暂无可展示结果{% endif %}</strong>
+          <p>该状态不会阻塞主体漏斗，也不会生成猜测性图表。</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="recommendations">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Next checks</span>
+          <h2>下一步核查建议</h2>
+        </div>
+        <p>建议由证据触发，限于优先核查方向；不把观察性漏斗写成已证实的因果结论。</p>
+      </div>
+      <div class="recommendation-list">
+        {% for claim in recommendations %}
+        <article class="recommendation-card" data-claim-id="{{ claim.claim_id }}" data-claim-evidence="{{ claim.evidence_ids|join(' ') }}">
+          <span class="recommendation-number">{{ "%02d"|format(loop.index) }}</span>
+          <div>
+            <h3>{{ claim.title }}</h3>
+            <p>{{ claim.text }}</p>
+            <div class="evidence-links">
+              {% for ref in claim.evidence_links %}<a href="#ev-{{ ref.anchor }}">{{ ref.id }}</a>{% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="quality">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Data boundaries</span>
+          <h2>数据质量、排除与限制</h2>
+        </div>
+        <p>边界与主结果同等重要；无法支持的诊断会明确降级，不靠猜测补齐。</p>
+      </div>
+      <div class="quality-grid">
+        <article class="quality-card">
+          <small>原始记录</small><strong>{{ quality.raw_rows }}</strong><span>{{ quality.raw_entities }} 个实体</span>
+        </article>
+        <article class="quality-card">
+          <small>时段内记录</small><strong>{{ quality.scoped_rows }}</strong><span>{{ quality.scoped_entities }} 个实体</span>
+        </article>
+        <article class="quality-card">
+          <small>入组候选</small><strong>{{ quality.entry_candidates }}</strong><span>首步发生在入组窗口</span>
+        </article>
+        <article class="quality-card accent-card">
+          <small>完整观察入组</small><strong>{{ quality.eligible_entries }}</strong><span>主分析分母</span>
+        </article>
+        <article class="quality-card">
+          <small>未成熟排除</small><strong>{{ quality.excluded_immature_entries }}</strong><span>窗口尚未结束</span></article>
+        <article class="quality-card">
+          <small>无首步事件</small><strong>{{ quality.excluded_without_step_one }}</strong><span>时段内但未入组</span>
+        </article>
+      </div>
+      <div class="limits-panel">
+        <h3>口径与限制</h3>
+        <ul class="limit-list">
+          <li>项目约定：<code>{{ evidence.project.name }}</code>；事件流覆盖声明为 <code>{{ quality.stream_coverage }}</code>；时间按 <code>{{ quality.timezone }}</code> 语义解释。</li>
+          <li>每个实体只按入组窗口内首次命中的首步事件进入一次；不按多次进入重复计数。</li>
+          <li>后续步骤必须严格晚于上一步并在转化窗口内；同一时间戳的多个事件不构成先后顺序。</li>
+          <li>步骤比例使用 Wilson 95% 区间；分群与队列比较是描述性的，不进行因果或显著性宣称。</li>
+          {% if limitations %}
+          {% for claim in limitations %}
+          <li data-claim-id="{{ claim.claim_id }}" data-claim-evidence="{{ claim.evidence_ids|join(' ') }}">{{ claim.text }} <a class="inline-ref" href="#ev-{{ claim.evidence_links[0].anchor }}">{{ claim.evidence_ids[0] }}</a></li>
+          {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="method">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Method</span>
+          <h2>固定计算口径</h2>
+        </div>
+        <p>报告中的每个百分比都能回到证据账本和对应分子、分母。</p>
+      </div>
+      <div class="method-grid">
+        <article><span>01</span><h3>首次进入且完整观察</h3><p>首步落在入组窗口，并且首步时间加转化窗口不超过观察截止；否则不进入主分母。</p></article>
+        <article><span>02</span><h3>严格向后顺序匹配</h3><p>从已匹配的进入时间向后续步骤找最早且严格更晚的事件；无法满足或超出窗口即止步。</p></article>
+        <article><span>03</span><h3>条件率与累计率分开</h3><p>相邻转化率的分母是到达上一步的人数；总体到达率的分母始终是全部入组实体。</p></article>
+        <article><span>04</span><h3>不确定性与证据重放</h3><p>比例区间由固定 Wilson 公式计算；结论文本由证据模板生成，校验器会重算并检查 HTML 实际呈现。</p></article>
+      </div>
+    </section>
+
+    <section class="report-section reveal" id="evidence">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Evidence ledger</span>
+          <h2>证据账本</h2>
+        </div>
+        <p>结论、建议和图表引用的 ID 均来自这里；账本只保存聚合结果，不包含原始实体样本。</p>
+      </div>
+      <div class="ledger-controls">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="evidence-search" type="search" placeholder="搜索证据 ID 或内容…" autocomplete="off">
+        </label>
+        <div class="kind-filters" role="group" aria-label="按证据类型筛选">
+          <button type="button" class="active" data-kind-filter="all">全部</button>
+          <button type="button" data-kind-filter="stage">步骤</button>
+          <button type="button" data-kind-filter="transition">相邻转化</button>
+          <button type="button" data-kind-filter="lag">耗时</button>
+          <button type="button" data-kind-filter="trend">队列</button>
+          <button type="button" data-kind-filter="segment_group">分群组</button>
+          <button type="button" data-kind-filter="post_dropoff">流失后去向</button>
+        </div>
+      </div>
+      <div class="ledger-panel">
+        <div class="table-scroll">
+          <table id="evidence-table">
+            <thead><tr><th>证据 ID</th><th>类型</th><th>可复算事实</th></tr></thead>
+            <tbody>
+              {% for row in evidence_rows %}
+              <tr id="ev-{{ row.anchor }}" data-evidence-id="{{ row.evidence_id }}" data-kind="{{ row.kind }}">
+                <td><code>{{ row.evidence_id }}</code></td>
+                <td><span class="kind-badge kind-{{ row.kind }}">{{ row.kind_label }}</span></td>
+                <td>{{ row.detail }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-empty" id="ledger-empty" hidden>没有匹配的证据条目。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="brand-mark small"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/></svg></span>
+      <span><strong>funnel-analysis</strong><small>固定脚本生成 · 单文件离线交付</small></span>
+    </div>
+    <p>证据账本 {{ evidence_rows|length }} 条 · 计划 {{ evidence.plan_sha256[:12] }} · 输入 {{ evidence.input_sha256[:12] }}</p>
+  </footer>
+
+  <script>{{ script|safe }}</script>
+</body>
+</html>

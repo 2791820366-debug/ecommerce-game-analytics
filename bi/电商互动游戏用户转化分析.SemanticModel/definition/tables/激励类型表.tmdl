@@ -1,0 +1,17 @@
+table 激励类型表
+	lineageTag: adb1287f-10a4-4e99-bc29-9576eb58b8be
+
+	column reward_type
+		dataType: string
+		lineageTag: 08941145-41e8-4cc0-b6a7-4952a663c64d
+		summarizeBy: none
+		sourceColumn: [reward_type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 激励类型表 = calculated
+		mode: import
+		source = DATATABLE("reward_type", STRING, {{"无激励"}, {"积分"}, {"满减券"}, {"无门槛券"}, {"实物"}})
+
+	annotation PBI_Id = 10fd1a671c50432eb9e6ece99a977c31
+

@@ -1,0 +1,74 @@
+table DAX
+	lineageTag: 2b5628b6-73e2-4d84-8ea9-b8480e501b8f
+
+	measure 当日总GMV = VAR SelectedDate = MAX('日期表'[日期]) RETURN CALCULATE(SUM('exercises dws_user_daily_funnel'[daily_gmv]), REMOVEFILTERS('日期表'), '日期表'[日期] = SelectedDate)
+		formatString: ¥#,##0.00
+		lineageTag: 9f7e224d-b4c4-4fc7-8db4-5979277c8b6d
+
+	measure 饼图专用GMV = IF(SELECTEDVALUE('激励类型表'[reward_type]) = "无激励", BLANK(), [当日总GMV])
+		formatString: ¥#,##0.00
+		lineageTag: 7e67f672-3bda-4ba4-9836-b4b56a42f9c6
+
+	measure 折线图动态每日GMV = VAR SelectedMaxDate = MAX('日期表'[日期]) VAR AxisDate = MAX('轴日期表'[日期]) RETURN IF(NOT ISBLANK(SelectedMaxDate) && NOT ISBLANK(AxisDate) && AxisDate <= SelectedMaxDate, CALCULATE(SUM('exercises dws_user_daily_funnel'[daily_gmv]), REMOVEFILTERS('日期表'), '日期表'[日期] = AxisDate), BLANK())
+		formatString: ¥#,##0.00
+		lineageTag: 738586a5-70d9-4f74-8e3f-5e75e9026c56
+
+	measure 折线图动态每日7日留存 = VAR SelectedMaxDate = MAX('日期表'[日期]) VAR AxisDate = MAX('轴日期表'[日期]) VAR AxisRate = CALCULATE(DIVIDE(SUM('exercises ads_retention_7d'[day7_revisit_uv]), SUM('exercises ads_retention_7d'[base_activity_uv])), REMOVEFILTERS('日期表'), '日期表'[日期] = AxisDate) RETURN IF(NOT ISBLANK(SelectedMaxDate) && NOT ISBLANK(AxisDate) && AxisDate <= SelectedMaxDate, AxisRate, BLANK())
+		formatString: 0.00%
+		lineageTag: 54f6253f-73e1-42af-ab12-262079bb8cbf
+
+	measure 活动用户7日留存率 = VAR SelectedDate = MAX('日期表'[日期]) RETURN CALCULATE(DIVIDE(SUM('exercises ads_retention_7d'[day7_revisit_uv]), SUM('exercises ads_retention_7d'[base_activity_uv])), REMOVEFILTERS('日期表'), '日期表'[日期] = SelectedDate)
+		formatString: 0.00%
+		lineageTag: da8214f2-db1e-4644-acba-4c9632df6351
+
+	measure 活动用户7日留存率增长率 = VAR CurrentDate = MAX('日期表'[日期]) VAR CurrentValue = [活动用户7日留存率] VAR PreviousValue = CALCULATE([活动用户7日留存率], REMOVEFILTERS('日期表'), '日期表'[日期] = CurrentDate - 1) RETURN IF(ISBLANK(CurrentValue) || ISBLANK(PreviousValue), BLANK(), IF(PreviousValue = 0, IF(CurrentValue = 0, 0, BLANK()), DIVIDE(CurrentValue - PreviousValue, PreviousValue)))
+		formatString: 0.00%
+		lineageTag: 059d47e5-a7ce-4770-be4d-971a729c98e5
+
+	measure 激励支付GMV增长率 = VAR CurrentDate = MAX('日期表'[日期]) VAR CurrentValue = [当日总GMV] VAR PreviousValue = CALCULATE(SUM('exercises dws_user_daily_funnel'[daily_gmv]), REMOVEFILTERS('日期表'), '日期表'[日期] = CurrentDate - 1) RETURN IF(ISBLANK(CurrentValue) || ISBLANK(PreviousValue), BLANK(), IF(PreviousValue = 0, IF(CurrentValue = 0, 0, BLANK()), DIVIDE(CurrentValue - PreviousValue, PreviousValue)))
+		formatString: 0.00%
+		lineageTag: 8ab23f89-bd8d-4edc-bf8a-96632302c36f
+
+	measure 曝光uv = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_exposure] = 1)
+		formatString: #,##0
+		lineageTag: 5321b304-e779-46f7-afde-4d180bff222d
+
+	measure 活动访问uv = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_enter] = 1)
+		formatString: #,##0
+		lineageTag: 7e4430c9-9d8f-42c3-a165-700743541251
+
+	measure 砸蛋uv = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_egg_click] = 1)
+		formatString: #,##0
+		lineageTag: 33e450c2-02c4-43bf-98b2-9f32154994b6
+
+	measure 开奖UV = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_lottery_open] = 1)
+		formatString: #,##0
+		lineageTag: c370da37-817c-4784-9f42-59ad0af0f6cb
+
+	measure 下单uv = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_order_place] = 1)
+		formatString: #,##0
+		lineageTag: 9081699d-17be-4a65-95c0-19b3942e3a8c
+
+	measure 支付uv = CALCULATE(DISTINCTCOUNT('exercises dws_user_daily_funnel'[user_id]), 'exercises dws_user_daily_funnel'[is_pay_success] = 1)
+		formatString: #,##0
+		lineageTag: 5e59cf91-7fd9-4262-8cb6-744f638848e8
+
+	measure 开奖支付转化率（含总计） = VAR SelectedDate = MAX('日期表'[日期]) VAR Numerator = CALCULATE(SUM('exercises ads_egg_click_reward_conversion'[converted_uv]), REMOVEFILTERS('日期表'), '日期表'[日期] = SelectedDate) VAR Denominator = CALCULATE(SUM('exercises ads_egg_click_reward_conversion'[base_activity_uv]), REMOVEFILTERS('日期表'), '日期表'[日期] = SelectedDate) RETURN DIVIDE(Numerator, Denominator)
+		formatString: 0.00%
+		lineageTag: 4bc6f8a0-c00f-4b6f-9f35-3e5adc6c9660
+
+	column _Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 8d75e31b-0bde-4d14-88f7-9684e1b6e795
+		summarizeBy: none
+		sourceColumn: [_Dummy]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DAX = calculated
+		mode: import
+		source = ROW("_Dummy", 1)
+
+	annotation PBI_Id = 36e3d1b3e14b4a0d9c8c8c1a55ff0001
+

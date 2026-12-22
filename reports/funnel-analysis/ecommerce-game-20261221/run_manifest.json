@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "input_sha256": "6c6bb9005fba62c8c2909183fd4895bc518f93aab5ffccbd4feb69aa2cb78164",
+  "plan_sha256": "60391eedc00168f711c4da03e3118d486d8def66705e70313ca44f59aed76044",
+  "project_sha256": "df068108517f013b31be16db7d3026e84d6080cb43cc26c6a02a0979d71314ce",
+  "confirmation_sha256": "8acd238f4e69cac75f292412873ab94fc7662ad02e144b327bc24c7a55e94617",
+  "outputs": {
+    "evidence.json": "db4912bcf26300a9b2892cb8ab24eb6ec56ad9ccdfe39005b5b71b54653220ec",
+    "analysis_brief.json": "8aa0fb4931bfe2e2a760ae6c4cd1e35453b7ab4a29a6520c0660b90866ea5537",
+    "analysis_brief.md": "f06980fc5fc2155be6234025204dff1a4d9c9ab67dc8a6b16ca41b1d221ec71a",
+    "report.json": "f7a6b4bd21b6bc3cad8e038ebaadafcdcc4daccc322ae2f4e1ef901b862e1a5f",
+    "report.html": "9858f3618d9e79293c2303aae4db71c5e60300a77eb618d2a6ef08191fde8bd3",
+    "delivery_summary.md": "d9b6a0a38b91fa0d9bdc64e79b8930bf5721a10c78b0f78b03d4c51309299247",
+    "validation.json": "32e362087930ddff2d60c18af842b0b4921cfc1b5e739a134b74502e2ccfb5aa"
+  },
+  "tool": {
+    "name": "funnel-analysis",
+    "schema_version": "1.0"
+  },
+  "pipeline_sha256": "aaa7e04eda9001a8311b153dcd39ff31061c41df7a9262598c377e51d3640b4a",
+  "completed_at": "2026-12-22T05:24:57+00:00"
+}

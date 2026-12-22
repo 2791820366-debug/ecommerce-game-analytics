@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+~$*.xlsx
+.DS_Store
+Thumbs.db
+
+# Power BI local/user-specific state and binary exports
+**/.pbi/
+*.pbix
+*.pbit

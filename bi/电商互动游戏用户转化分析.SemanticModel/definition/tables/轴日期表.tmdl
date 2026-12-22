@@ -1,0 +1,20 @@
+table 轴日期表
+	lineageTag: b8f3d70e-1ad8-4e41-bc59-672a554cbc8a
+
+	column 日期
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 842dbf42-02b5-45b8-bb83-1786cd816f64
+		summarizeBy: none
+		sourceColumn: [日期]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 轴日期表 = calculated
+		mode: import
+		source = SELECTCOLUMNS(CALENDAR(DATE(2026, 11, 1), DATE(2026, 11, 21)), "日期", [Date])
+
+	annotation PBI_Id = 36e3d1b3e14b4a0d9c8c8c1a55ff0002
+

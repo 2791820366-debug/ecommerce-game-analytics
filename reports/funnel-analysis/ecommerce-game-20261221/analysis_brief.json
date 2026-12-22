@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "headline": {
+    "title": "电商互动游戏砸蛋活动漏斗分析",
+    "entry_n": 39883,
+    "final_n": 3726,
+    "overall_rate": 0.09342326304440489,
+    "overall_ci": [
+      0.09060611960039772,
+      0.09631872042530673
+    ]
+  },
+  "priority": {
+    "weakest_conditional_transition": "FUNNEL.TRANS.04.05",
+    "largest_absolute_loss_transition": "FUNNEL.TRANS.04.05",
+    "note": "条件流失率与绝对流失人数回答不同问题，两者都需看。"
+  },
+  "availability": {
+    "lag": "available",
+    "trend": "available",
+    "post_dropoff_path": "not_requested",
+    "segments": {
+      "channel": "available"
+    }
+  },
+  "recommended_reading_order": [
+    "先确认数据边界、完整观察队列与排除数量",
+    "再看整体到达和每一步条件转化",
+    "同时检查最弱转化环节与最大绝对流失环节",
+    "最后结合耗时、队列、分群及可用的流失后事件线索"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "input": {
+    "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\data\\ab_experiment_users.xlsx",
+    "rows": 211896,
+    "columns": [
+      "user_id",
+      "group_id",
+      "timestamp",
+      "channel",
+      "is_converted",
+      "payment_amount"
+    ]
+  },
+  "projects_dir": "D:\\Agent_Projects\\ecommerce-game-analytics\\workflow\\skills\\ab-experiment\\references\\projects",
+  "profiles_scanned": 1,
+  "decision": "reuse",
+  "compatible_profiles": [
+    "ecommerce-game-ad-ab"
+  ],
+  "guidance": "恰好一个已有项目约定通过全部匹配检查；向用户确认业务语义后可复用。",
+  "matches": [
+    {
+      "file": "D:\\Agent_Projects\\ecommerce-game-analytics\\workflow\\skills\\ab-experiment\\references\\projects\\ecommerce-game-ad-ab.yaml",
+      "name": "ecommerce-game-ad-ab",
+      "compatible": true,
+      "issues": [],
+      "source_kind": "unit_summary",
+      "required_columns": [
+        "user_id",
+        "group_id",
+        "is_converted",
+        "payment_amount"
+      ],
+      "metric_ids": [
+        "cvr",
+        "total_gmv"
+      ],
+      "arm_ids": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ]
+}
