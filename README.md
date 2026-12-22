@@ -11,6 +11,26 @@
 
 报告目录同时保留对应 skill 的 `plan.yaml`、`evidence.json`、`report.json`、`validation.json`、`run_manifest.json` 等审计产物。两个 `validation.json` 的 `ok` 均为 `true`。
 
+## 效果预览
+
+### AB 实验期末报告
+
+[![AB 实验期末报告预览](reports/ab-experiment/ecommerce-game-20261221/preview.png)](reports/ab-experiment/ecommerce-game-20261221/report.html)
+
+### 漏斗分析报告
+
+[![漏斗分析报告预览](reports/funnel-analysis/ecommerce-game-20261221/preview.png)](reports/funnel-analysis/ecommerce-game-20261221/report.html)
+
+### Power BI：活动大盘概览
+
+[![Power BI 活动大盘概览](bi/screenshots/01_activity_overview_readme.png)](bi/电商互动游戏用户转化分析.pbip)
+
+### Power BI：转化漏斗分析
+
+[![Power BI 转化漏斗分析](bi/screenshots/02_conversion_funnel_readme.png)](bi/电商互动游戏用户转化分析.pbip)
+
+> 点击报告图片可打开可离线查看的完整 HTML 报告；点击 Power BI 图片可进入 PBIP 项目目录说明。README 使用的展示版截图已裁去 Power BI 编辑器侧栏，原始截图也保留在 `bi/screenshots/`。
+
 ## Power BI 看板
 
 可编辑项目：[bi/电商互动游戏用户转化分析.pbip](bi/电商互动游戏用户转化分析.pbip)
@@ -90,6 +110,7 @@ ecommerce-game-analytics/
 │  └─ funnel_analysis.sql            # MySQL 导入与三张分析表
 ├─ bi/
 │  ├─ 电商互动游戏用户转化分析.pbip
+│  ├─ screenshots/                    # Power BI 双页看板截图
 │  ├─ 电商互动游戏用户转化分析.Report/
 │  │  └─ definition/                 # 两页布局、视觉对象与筛选器
 │  └─ 电商互动游戏用户转化分析.SemanticModel/
