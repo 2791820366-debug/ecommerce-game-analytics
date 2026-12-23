@@ -263,7 +263,7 @@ class AbEndOfStudyTests(unittest.TestCase):
             self.assertEqual(evidence["source"]["rows"], 6)
             self.assertEqual(evidence["srm"]["total_units"], 6)
 
-    def test_continuous_metric_exposes_welch_t_p_value_and_confidence_intervals(self) -> None:
+    def test_continuous_metric_exposes_pooled_t_test_and_confidence_intervals(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             data_csv = root / "continuous.csv"
@@ -297,10 +297,10 @@ class AbEndOfStudyTests(unittest.TestCase):
             metric = evidence["metrics"][0]
             comparison = metric["comparisons"][0]
             self.assertEqual(metric["metric_kind"], "continuous")
-            self.assertEqual(comparison["test_method"], "welch_two_sample_t_test")
+            self.assertEqual(comparison["test_method"], "student_two_sample_t_test")
             self.assertEqual(comparison["test_statistic_name"], "t")
             self.assertGreater(comparison["test_statistic"], 0)
-            self.assertGreater(comparison["degrees_of_freedom"], 0)
+            self.assertEqual(comparison["degrees_of_freedom"], 10)
             self.assertLess(comparison["value_ci_low"], comparison["value"])
             self.assertGreater(comparison["value_ci_high"], comparison["value"])
             self.assertLessEqual(comparison["ci_low"], comparison["absolute_difference"])

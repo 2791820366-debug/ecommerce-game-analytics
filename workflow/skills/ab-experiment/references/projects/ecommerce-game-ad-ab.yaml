@@ -38,7 +38,7 @@ metrics:
 
   total_gmv:
     display_name: "总GMV"
-    description: "全部随机分配用户 payment_amount 之和；等样本量下组间总额比较与用户级支付金额均值 Welch 检验等价"
+    description: "全部随机分配用户 payment_amount 之和；等样本量下组间总额比较与用户级支付金额均值的普通双样本 t 检验等价"
     type: unit_field
     column: "payment_amount"
     denominator: all_units

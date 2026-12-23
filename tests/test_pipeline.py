@@ -78,9 +78,9 @@ def test_ab_analysis_srm_and_holm_families(ab_users: pd.DataFrame) -> None:
         assert row["absolute_lift"] < row["difference_ci95_newcombe_wilson"][1]
     for row in result["total_gmv"]["comparisons"]:
         assert row["p_holm"] >= row["p_raw"]
-        assert row["df"] > 1000
-        assert row["difference_ci95_welch"][0] < row["total_gmv_lift"]
-        assert row["total_gmv_lift"] < row["difference_ci95_welch"][1]
+        assert row["df"] == 70_630
+        assert row["difference_ci95_t"][0] < row["total_gmv_lift"]
+        assert row["total_gmv_lift"] < row["difference_ci95_t"][1]
 
 
 def test_funnel_event_schema_and_payment_rule(funnel_events: pd.DataFrame) -> None:

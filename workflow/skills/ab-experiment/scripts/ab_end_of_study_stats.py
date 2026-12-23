@@ -234,24 +234,24 @@ def _continuous_comparison(
     variance_control = float(control_values.var(ddof=1))
     variance_treatment = float(treatment_values.var(ddof=1))
     difference = mean_treatment - mean_control
-    term_control = variance_control / n_control
     term_treatment = variance_treatment / n_treatment
-    standard_error = math.sqrt(term_control + term_treatment)
     value_standard_error = math.sqrt(term_treatment)
     value_critical = float(stats.t.ppf(1 - (1 - CONFIDENCE) / 2, n_treatment - 1))
     value_low = mean_treatment - value_critical * value_standard_error
     value_high = mean_treatment + value_critical * value_standard_error
+    degrees_freedom = n_control + n_treatment - 2
+    pooled_variance = (
+        (n_control - 1) * variance_control + (n_treatment - 1) * variance_treatment
+    ) / degrees_freedom
+    standard_error = math.sqrt(
+        pooled_variance * (1 / n_control + 1 / n_treatment)
+    )
     if standard_error == 0:
         ci_low = ci_high = difference
         t_statistic = None
         degrees_freedom = None
         p_value = 1.0 if difference == 0 else 0.0
     else:
-        numerator = (term_control + term_treatment) ** 2
-        denominator = (
-            term_control**2 / (n_control - 1) + term_treatment**2 / (n_treatment - 1)
-        )
-        degrees_freedom = numerator / denominator
         critical = float(stats.t.ppf(1 - (1 - CONFIDENCE) / 2, degrees_freedom))
         ci_low = difference - critical * standard_error
         ci_high = difference + critical * standard_error
@@ -261,7 +261,7 @@ def _continuous_comparison(
         "arm_id": treatment_arm["id"],
         "label": treatment_arm["label"],
         "evidence_id": f"{metric_id}:vs:{treatment_arm['id']}",
-        "test_method": "welch_two_sample_t_test",
+        "test_method": "student_two_sample_t_test",
         "test_statistic_name": "t",
         "test_statistic": t_statistic,
         "degrees_of_freedom": degrees_freedom,
@@ -429,8 +429,8 @@ def analyze_units(
                 "binary_ci": "Newcombe-Wilson 95% 区间（单个比较）",
                 "binary_p_value": "合并比例的双侧 z 检验",
                 "continuous_effect": "实验组均值 - 对照组均值",
-                "continuous_ci": "Welch 均值差 95% 区间",
-                "continuous_p_value": "Welch 双侧 t 检验",
+                "continuous_ci": "普通双样本 t 检验（合并方差）均值差 95% 区间",
+                "continuous_p_value": "普通双样本双侧 t 检验（合并方差、等方差假设）",
                 "multiplicity": "每个指标内，对所有实验组相对对照组的 p 值做 Holm 校正",
                 "significance_rule": "Holm 校正后 p < 0.05",
             },

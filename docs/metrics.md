@@ -28,8 +28,8 @@ CVR = 24 小时观察窗内 is_converted=1 的随机用户数 / 该组全部随�
 ```
 
 - 未转化用户的金额必须保留为 0。
-- 检验：对两组总额构造 Welch 对比；`Var(sum)=n×组内样本方差`。等样本量时等价于对用户级 `payment_amount` 做 Welch t 检验。
-- 输出：总金额差、相对提升、t 统计量、Welch–Satterthwaite 自由度、95% 置信区间。
+- 检验：对用户级 `payment_amount` 做普通双样本 t 检验（合并方差、等方差假设）；组总额标准误按 `sqrt((n_t+n_c)×pooled_variance)` 计算。
+- 输出：总金额差、相对提升、t 统计量、自由度 `n_t+n_c−2`、95% 置信区间。
 - 多重检验：总 GMV 的五个渠道比较另做一组 Holm 校正。
 - 本仓库不再计算 CTR、ROI、广告成本或其他辅助指标。
 

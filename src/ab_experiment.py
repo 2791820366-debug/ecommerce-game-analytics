@@ -5,9 +5,9 @@ Included:
   1. Sample Ratio Mismatch (SRM): chi-square goodness-of-fit across six arms.
   2. Primary metric CVR: each treatment channel vs the common control using a
      pooled two-proportion z test, with Holm adjustment across five channels.
-  3. Auxiliary metric total GMV: each treatment channel vs control using a
-     Welch test on user-level payment amounts (zeros retained), with a separate
-     Holm adjustment across five channels.
+  3. Auxiliary metric total GMV: each treatment channel vs control using an
+     ordinary pooled-variance two-sample t test on user-level payment amounts
+     (zeros retained), with a separate Holm adjustment across five channels.
 
 The default alternative is one-sided "greater" to match the stated hypothesis
 H1: treatment > control. Use --alternative two-sided for two-sided p-values.
@@ -267,9 +267,10 @@ def total_gmv_comparisons(
 ) -> dict[str, Any]:
     """Treatment-vs-control total-GMV tests with Holm within the GMV family.
 
-    Group totals are sums over all randomized users. The Welch contrast is
-    formed on those total sums: Var(sum_t) = n_t * s_t^2. When arms are equally
-    sized, this is algebraically identical to Welch on per-user payment_amount.
+    Group totals are sums over all randomized users. Under the ordinary
+    two-sample t-test assumption of equal population variances, the pooled
+    variance is used with df = n_t + n_c - 2. For total sums the standard
+    error is sqrt((n_t + n_c) * pooled_variance).
     """
     control_payment = data.loc[
         data["group_id"] == CONTROL_ID, "payment_amount"
@@ -291,17 +292,12 @@ def total_gmv_comparisons(
         var_t = float(treatment_payment.var(ddof=1))
 
         total_difference = sum_t - sum_c
-        # Independent-group variance of the two total sums.
-        variance_component_t = n_t * var_t
-        variance_component_c = n_c * var_c
-        se_total = math.sqrt(variance_component_t + variance_component_c)
+        df = n_t + n_c - 2
+        pooled_variance = ((n_t - 1) * var_t + (n_c - 1) * var_c) / df
+        se_total = math.sqrt((n_t + n_c) * pooled_variance)
         if se_total == 0:
-            raise ValueError("Cannot compute Welch test with zero variance")
+            raise ValueError("Cannot compute ordinary t test with zero variance")
         t_stat = total_difference / se_total
-        df = (variance_component_t + variance_component_c) ** 2 / (
-            variance_component_t**2 / (n_t - 1)
-            + variance_component_c**2 / (n_c - 1)
-        )
         p_raw = (
             float(student_t.sf(t_stat, df))
             if alternative == "greater"
@@ -321,8 +317,8 @@ def total_gmv_comparisons(
             "treatment_total_gmv": sum_t,
             "total_gmv_lift": total_difference,
             "relative_lift": sum_t / sum_c - 1.0,
-            "difference_ci95_welch": [ci_low, ci_high],
-            "test": "Welch t on total GMV over all randomized users",
+            "difference_ci95_t": [ci_low, ci_high],
+            "test": "pooled-variance two-sample t on total GMV over all randomized users",
             "alternative": alternative,
             "t": t_stat,
             "df": df,
@@ -417,8 +413,8 @@ def print_report(result: dict[str, Any]) -> None:
             f"{row['t']:>8.3f} {row['df']:>9.1f} {_p(row['p_raw']):>10} {_p(row['p_holm']):>10} "
             f"{'YES' if row['favorable_after_holm'] else 'NO'}"
         )
-        lo, hi = row["difference_ci95_welch"]
-        print(f"     total-GMV difference 95% CI (Welch): [{lo:+,.2f}, {hi:+,.2f}], raw significant={row['raw_significant']}")
+        lo, hi = row["difference_ci95_t"]
+        print(f"     total-GMV difference 95% CI (ordinary t): [{lo:+,.2f}, {hi:+,.2f}], raw significant={row['raw_significant']}")
     print("\n注：CVR 与 GMV 各自在指标内做 5 次比较的 Holm 校正；全为仿真结果，不代表真实业务效果。")
 
 

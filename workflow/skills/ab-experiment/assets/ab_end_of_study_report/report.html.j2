@@ -219,7 +219,7 @@
             </table>
           </div>
         </div>
-        <p class="table-note">比例指标使用合并比例的双侧 z 检验；连续指标使用 Welch 双侧 t 检验，并给出 Welch–Satterthwaite 自由度。置信区间为单个比较的 95% CI；显著性以 Holm 校正后 p &lt; 0.05 为准。</p>
+        <p class="table-note">比例指标使用合并比例的双侧 z 检验；连续指标使用普通双样本双侧 t 检验（合并方差、等方差假设），组间均值差自由度为 n₁+n₂−2。置信区间为单个比较的 95% CI；显著性以 Holm 校正后 p &lt; 0.05 为准。</p>
       </div>
       {% endfor %}
     </section>

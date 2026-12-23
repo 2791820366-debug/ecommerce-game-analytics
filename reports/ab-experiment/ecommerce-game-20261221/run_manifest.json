@@ -1,30 +1,30 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T16:55:10+08:00",
+  "generated_at": "2026-12-23T11:17:07+08:00",
   "input": {
     "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\data\\ab_experiment_users.xlsx",
     "sha256": "2c60bb25014a5a16b4a059e703e75bd05d78061ee84942f8177ded63f15e4d3c"
   },
   "project_profile": {
     "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\workflow\\skills\\ab-experiment\\references\\projects\\ecommerce-game-ad-ab.yaml",
-    "sha256": "9a21ace4f6cd324f01ceb16727c5c601ff04e6d78aa427f5d0a94b24cedab75d"
+    "sha256": "957bee54d71f53a73c4298e45352abd4c56f8259fee2229b037b4bf88465a92a"
   },
   "plan": {
-    "path": "D:\\Agent_Projects\\ab-experiment-outputs\\ecommerce-game-20261221\\plan.yaml",
+    "path": "D:\\Agent_Projects\\ecommerce-game-analytics\\reports\\ab-experiment\\ecommerce-game-20261221\\plan.yaml",
     "sha256": "09975bdf9efeaa1354e3d82fe55d981bcbbb1f8b1d3245e05a4ec783646efaf3"
   },
   "outputs": {
     "evidence": {
       "file": "evidence.json",
-      "sha256": "c08b1054beff913a836cf26609a3da39a1ca51ef68d52fa7b2157a709332db59"
+      "sha256": "c6133363a8d2f7ce472e75e1ef950521c81f26ab69bcedfbc61f6c73dffec8e6"
     },
     "report_spec": {
       "file": "report.json",
-      "sha256": "31fc11c9f2dd627b4f0ccb9be36a52f8ea778a1af9eab8c207791941bedd3a1f"
+      "sha256": "5423030f09d65914298a27f687adc17c15ab7ffe9868191e1d39df045aa083eb"
     },
     "html": {
       "file": "report.html",
-      "sha256": "f784c68b53c6210c1bd6ae62ddb3720f468975534ba415c19c374b91ff39607f"
+      "sha256": "384d10256521b7de4ae29bfb7e3961e97f17749da5e12c1ef9cd1e11abd7c2cf"
     }
   },
   "decision": {
