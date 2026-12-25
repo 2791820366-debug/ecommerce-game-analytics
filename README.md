@@ -1,4 +1,4 @@
-# 电商互动游戏转化分析与智能分析工作流
+# 电商互动游戏用户转化分析
 
 可复现的仿真分析仓库：包含六臂广告 AB 实验与砸蛋活动严格顺序漏斗的 Excel 数据、Python 仿真/分析代码、MySQL 分析层、由 `ab-experiment`/`funnel-analysis` 两个 skill 生成的正式离线 HTML 报告，以及可直接在 Power BI Desktop 中打开编辑的 PBIP 看板项目。
 
